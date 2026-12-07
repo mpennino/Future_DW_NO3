@@ -105,7 +105,8 @@ roc.area<-function(probp,prabs) {
 
 data_dir = "C:/Users/MPennino/OneDrive - Environmental Protection Agency (EPA)/Projects/Data/"
 future_dir = "C:/Users/MPennino/OneDrive - Environmental Protection Agency (EPA)/Projects/StRAPs/StRAP4/SSWR.405.1_Future_DW/"
-future_dir2 = "C:/Users/MPennino/OneDrive - Environmental Protection Agency (EPA)/Projects/OASES/Data/Future_NO3/"
+#future_dir2 = "C:/Users/MPennino/OneDrive - Environmental Protection Agency (EPA)/Projects/OASES/Data/Future_NO3/"
+future_dir2 = "D:/Data/OASES/Future_NO3/"
 
 
 
@@ -839,8 +840,8 @@ length(unique(viol_gw_cat$COMID)) # 1754
 length(unique(viol_sw_cat$COMID)) # 70
 
 # Save
-write.csv(viol_sw_cat, file = paste0(future_dir2,'viol_sw_cat_2017to23.csv'), row.names=F)
-write.csv(viol_gw_cat, file = paste0(future_dir2,'viol_gw_cat_2017to23.csv'), row.names=F)
+#write.csv(viol_sw_cat, file = paste0(future_dir2,'viol_sw_cat_2017to23.csv'), row.names=F)
+#write.csv(viol_gw_cat, file = paste0(future_dir2,'viol_gw_cat_2017to23.csv'), row.names=F)
 
 
 
@@ -891,8 +892,8 @@ length(unique(cdc_gw_cat$COMID)) # 14813
 length(unique(cdc_sw_cat$COMID)) # 1936
 
 # Save
-write.csv(cdc_sw_cat, file = paste0(future_dir2,'conc_sw_cat_2017to23.csv'), row.names=F)
-write.csv(cdc_gw_cat, file = paste0(future_dir2,'conc_gw_cat_2017to23.csv'), row.names=F)
+#write.csv(cdc_sw_cat, file = paste0(future_dir2,'conc_sw_cat_2017to23.csv'), row.names=F)
+#write.csv(cdc_gw_cat, file = paste0(future_dir2,'conc_gw_cat_2017to23.csv'), row.names=F)
 
 
 ```
@@ -1080,8 +1081,8 @@ length(unique(conc_gw_cat$COMID)) # 1272
 length(unique(conc_sw_cat$COMID)) # 43
 
 # Save
-write.csv(conc_sw_cat, file = paste0(future_dir2,'SDWIS_conc_sw_cat_2017to23.csv'), row.names=F)
-write.csv(conc_gw_cat, file = paste0(future_dir2,'SDWIS_conc_gw_cat_2017to23.csv'), row.names=F)
+#write.csv(conc_sw_cat, file = paste0(future_dir2,'SDWIS_conc_sw_cat_2017to23.csv'), row.names=F)
+#write.csv(conc_gw_cat, file = paste0(future_dir2,'SDWIS_conc_gw_cat_2017to23.csv'), row.names=F)
 
 
 
@@ -1156,8 +1157,8 @@ temp_Cat$C_change_temp_RCP8.5GISS[temp_Cat$C_change_temp_RCP8.5GISS == -99999] =
 temp_Cat$C_change_temp_RCP4.5Hadgem[temp_Cat$C_change_temp_RCP4.5Hadgem == -99999] = NA
 temp_Cat$C_change_temp_RCP8.5Hadgem[temp_Cat$C_change_temp_RCP8.5Hadgem == -99999] = NA
 
-write_fst(temp_Cat, paste0(future_dir2,'Future_Data_COMID_Temperature.fst'), compress = 50, uniform_encoding = TRUE)
-write_fst(prec_Cat, paste0(future_dir2,'Future_Data_COMID_Precipitation.fst'), compress = 50, uniform_encoding = TRUE)
+#write_fst(temp_Cat, paste0(future_dir2,'Future_Data_COMID_Temperature.fst'), compress = 50, uniform_encoding = TRUE)
+#write_fst(prec_Cat, paste0(future_dir2,'Future_Data_COMID_Precipitation.fst'), compress = 50, uniform_encoding = TRUE)
 
 
 ```
@@ -1252,7 +1253,7 @@ names(LU_chg_8.5H_cat)[which(colnames(LU_chg_8.5H_cat)=="Catchment.ID")] = "COMI
 
 
 
-write_fst(imprv_cat, paste0(future_dir2,'Future_Data_COMID_Impervious.fst'), compress = 50, uniform_encoding = TRUE)
+#write_fst(imprv_cat, paste0(future_dir2,'Future_Data_COMID_Impervious.fst'), compress = 50, uniform_encoding = TRUE)
 
 ```
 
@@ -1395,7 +1396,7 @@ dep_N_Cat$pct_change_oxiN_ref[dep_N_Cat$pct_change_oxiN_ref == -99999] = NA
 dep_N_Cat$pct_change_redN_ref[dep_N_Cat$pct_change_redN_ref == -99999] = NA
 
 
-write_fst(dep_N_Cat, paste0(future_dir2,'Future_Data_COMID_N_Deposition.fst'), compress = 50, uniform_encoding = TRUE)
+#write_fst(dep_N_Cat, paste0(future_dir2,'Future_Data_COMID_N_Deposition.fst'), compress = 50, uniform_encoding = TRUE)
 
 ```
 
@@ -1577,6 +1578,39 @@ sc_get_params(param='metric_names') # List of parameters – NNI isn’t listed 
 # names(sc_uf_n)[which(colnames(sc_uf_n)=="comid")] = "COMID"
 # write_fst(sc_uf_n, 'D:/Data/StreamCat_Urban_Fertilizer_2017.fst', compress = 50, uniform_encoding = TRUE)
 
+#--------------------------------------------
+# Developed, High Intensity Land Use Percentage: pcturbhi
+# Developed, Low Intensity Land Use Percentage: pcturblo
+# Developed, Medium Intensity Land Use Percentage: pcturbmd
+# Developed, Open Space Land Use Percentage: pcturbop
+
+#pcturbhi2011,pcturblo2011,pcturbmd2011,pcturbop2011,
+# start_time <- Sys.time()
+# sc_urb_nlcd <-sc_get_data(metric='pcturbhi2019,pcturblo2019,pcturbmd2019,pcturbop2019', 
+#                 aoi='Ws,Cat',conus='true')
+# end_time <- Sys.time(); end_time - start_time
+# Time difference of 7.070226 mins
+
+install.packages("remotes")
+remotes::install_github("USEPA/StreamCatTools@feature/duckdb-streamcat")
+library(StreamCatTools)
+options(StreamCatTools.backend = NULL)  # restore default if previously set to "api"
+
+library(tictoc)
+tic()
+sc_urb_nlcd <- sc_get_data(
+  metric = "pcturbhi2019,pcturblo2019,pcturbmd2019,pcturbop2019",
+  aoi = "Ws,Cat",
+  conus = "true")
+toc()
+# 18.83 sec elapsed
+
+names(sc_urb_nlcd)[which(colnames(sc_urb_nlcd)=="comid")] = "COMID"
+write_fst(sc_urb_nlcd, 'D:/Data/StreamCat_Urban_NLCD_2019.fst', compress = 50, uniform_encoding = TRUE)
+
+
+
+
 
 ```
 
@@ -1645,7 +1679,7 @@ nsurp2017 = subset(nsurp2017,select=c(COMID,n_leg_2017cat,n_leg_2017ws))
 nsurp_vars <- read_fst("D:/Data/StreamCat_NNI_n_ag_surp_vars.fst")
 sc_human <- read_fst("D:/Data/StreamCat_human_food_waste.fst")
 sc_tn_dep <- read_fst("D:/Data/StreamCat_n_tot_deposition.fst")
-
+sc_urb_nlcd = read_fst("D:/Data/StreamCat_Urban_NLCD_2019.fst")
 
 
 
@@ -1683,6 +1717,7 @@ StreamCat_sub = merge(StreamCat_sub,sc_runoff,by='COMID')
 StreamCat_sub = merge(StreamCat_sub,StreamCat_wetland,by='COMID')
 StreamCat_sub = merge(StreamCat_sub,sc_human,by='COMID')
 StreamCat_sub = merge(StreamCat_sub,sc_tn_dep,by='COMID')
+StreamCat_sub = merge(StreamCat_sub,sc_urb_nlcd,by='COMID')
 
 # Get Percent Forest
 StreamCat_sub$PctForest2019Cat = StreamCat_sub$PctDecid2019Cat + 
@@ -1711,8 +1746,8 @@ StreamCat_HU12 = StreamCat_HU12_ %>% group_by(HUC12) %>% summarize_all(mean)
 
 StreamCat_cats = StreamCat_sub
 
-write_fst(StreamCat_cats, paste0(future_dir2,'StreamCat_Vars_Future_Analysis.fst'), compress = 50, uniform_encoding = TRUE)
-write_fst(StreamCat_HU12, paste0(future_dir2,'StreamCat_Vars_Future_Analysis_HUC12.fst'), compress = 50, uniform_encoding = TRUE)
+#write_fst(StreamCat_cats, paste0(future_dir2,'StreamCat_Vars_Future_Analysis.fst'), compress = 50, uniform_encoding = TRUE)
+#write_fst(StreamCat_HU12, paste0(future_dir2,'StreamCat_Vars_Future_Analysis_HUC12.fst'), compress = 50, uniform_encoding = TRUE)
 
 
 # Save a % full dataset
@@ -2281,19 +2316,53 @@ temp$Pct_grazing_land_RCP8.5H =
 
 
 #-------------------------------------------------------------------------------
-# % Ag
-# temp$Pct_ag_land_2010 = 
-#   100*temp$area_ag_2010 / temp$CatAreaSqKm / 10^6
-# temp$Pct_ag_land_RCP4.5G = 
-#   100*temp$area_ag_RCP4.5G / temp$CatAreaSqKm / 10^6
-# temp$Pct_ag_land_RCP8.5G = 
-#   100*temp$area_ag_RCP8.5G / temp$CatAreaSqKm / 10^6
-# temp$Pct_ag_land_RCP4.5H = 
-#   100*temp$area_ag_RCP4.5H / temp$CatAreaSqKm / 10^6
-# temp$Pct_ag_land_RCP8.5H = 
-#   100*temp$area_ag_RCP8.5H / temp$CatAreaSqKm / 10^6
+# Urban Land Use (for non-farm fertilizer)
 
+temp$urban_land_area_2010 =
+  temp$area_09.parks.golf_landuse_2010 +
+  temp$area_10.exurbanLD_landuse_2010 + 
+  temp$area_11.exurbanHD_landuse_2010 + 
+  temp$area_12.suburban_landuse_2010 + 
+  temp$area_13.urbanLD_landuse_2010 + 
+  temp$area_14.urbanHD_landuse_2010 + 
+  temp$area_15.commercial_landuse_2010 
+  
+temp$urban_land_area_rcp4.5G =
+  temp$area_09.parks.golf_landuse_RCP4.5GISS +
+  temp$area_10.exurbanLD_landuse_RCP4.5GISS + 
+  temp$area_11.exurbanHD_landuse_RCP4.5GISS + 
+  temp$area_12.suburban_landuse_RCP4.5GISS + 
+  temp$area_13.urbanLD_landuse_RCP4.5GISS + 
+  temp$area_14.urbanHD_landuse_RCP4.5GISS + 
+  temp$area_15.commercial_landuse_RCP4.5GISS 
 
+temp$urban_land_area_rcp8.5G =
+  temp$area_09.parks.golf_landuse_RCP8.5GISS +
+  temp$area_10.exurbanLD_landuse_RCP8.5GISS + 
+  temp$area_11.exurbanHD_landuse_RCP8.5GISS + 
+  temp$area_12.suburban_landuse_RCP8.5GISS + 
+  temp$area_13.urbanLD_landuse_RCP8.5GISS + 
+  temp$area_14.urbanHD_landuse_RCP8.5GISS + 
+  temp$area_15.commercial_landuse_RCP8.5GISS 
+
+temp$urban_land_area_rcp4.5H =
+  temp$area_09.parks.golf_landuse_RCP4.5Hadgem +
+  temp$area_10.exurbanLD_landuse_RCP4.5Hadgem + 
+  temp$area_11.exurbanHD_landuse_RCP4.5Hadgem + 
+  temp$area_12.suburban_landuse_RCP4.5Hadgem + 
+  temp$area_13.urbanLD_landuse_RCP4.5Hadgem + 
+  temp$area_14.urbanHD_landuse_RCP4.5Hadgem + 
+  temp$area_15.commercial_landuse_RCP4.5Hadgem 
+
+temp$urban_land_area_rcp8.5H =
+  temp$area_09.parks.golf_landuse_RCP8.5Hadgem +
+  temp$area_10.exurbanLD_landuse_RCP8.5Hadgem + 
+  temp$area_11.exurbanHD_landuse_RCP8.5Hadgem + 
+  temp$area_12.suburban_landuse_RCP8.5Hadgem + 
+  temp$area_13.urbanLD_landuse_RCP8.5Hadgem + 
+  temp$area_14.urbanHD_landuse_RCP8.5Hadgem + 
+  temp$area_15.commercial_landuse_RCP8.5Hadgem 
+  
 #-------------------------------------------------------------------------------
 # Change Calculations
 # temp$Change_ag_land_pct_RCP4.5G = temp$Pct_ag_land_RCP4.5G - temp$Pct_ag_land_2010
@@ -2360,6 +2429,8 @@ gc()
 # Change Ratio spmodel (HUC12) - Based on NLCD Ag Land
 * See spmodel code below
 ```{r}
+
+#future_dir2 = "D:/Data/OASES/Future_NO3/"
 
 TEMP = merge(StreamCat_HU12,LU_nni_hu12,by='HUC12')  
 TEMP$crop_hay_past_streamcat = TEMP$PctHay2019Cat + TEMP$PctCrop2019Cat
@@ -2532,6 +2603,45 @@ write_fst(LU_nni_cat, paste0(future_dir2,'LU_nni_cat.fst'), compress = 50, unifo
 
 ```
 
+# Change Ratio Urban Land
+```{r}
+
+
+
+LU_nni_cat$change_ratio_urban_land_RCP4.5G =
+  LU_nni_cat$urban_land_area_rcp4.5G / LU_nni_cat$urban_land_area_2010
+LU_nni_cat$change_ratio_urban_land_RCP8.5G =
+  LU_nni_cat$urban_land_area_rcp8.5G / LU_nni_cat$urban_land_area_2010
+LU_nni_cat$change_ratio_urban_land_RCP4.5H =
+  LU_nni_cat$urban_land_area_rcp4.5H / LU_nni_cat$urban_land_area_2010
+LU_nni_cat$change_ratio_urban_land_RCP8.5H =
+  LU_nni_cat$urban_land_area_rcp8.5H / LU_nni_cat$urban_land_area_2010
+
+summary(LU_nni_cat$change_ratio_urban_land_RCP4.5G)
+
+# If NA means no change from 0 to 0. 
+LU_nni_cat$change_ratio_urban_land_RCP4.5G[is.na(LU_nni_cat$change_ratio_urban_land_RCP4.5G)] <- 0
+LU_nni_cat$change_ratio_urban_land_RCP8.5G[is.na(LU_nni_cat$change_ratio_urban_land_RCP8.5G)] <- 0
+LU_nni_cat$change_ratio_urban_land_RCP4.5H[is.na(LU_nni_cat$change_ratio_urban_land_RCP4.5H)] <- 0
+LU_nni_cat$change_ratio_urban_land_RCP8.5H[is.na(LU_nni_cat$change_ratio_urban_land_RCP8.5H)] <- 0
+
+
+# Fix infinity (where base value is 0 and there now is an increase in urban land)
+# convert to 1 (so that it multiplies by 1 or stays the same)
+LU_nni_cat$change_ratio_urban_land_RCP4.5G[is.infinite(LU_nni_cat$change_ratio_urban_land_RCP4.5G)] = 1
+LU_nni_cat$change_ratio_urban_land_RCP8.5G[is.infinite(LU_nni_cat$change_ratio_urban_land_RCP8.5G)] = 1
+LU_nni_cat$change_ratio_urban_land_RCP4.5H[is.infinite(LU_nni_cat$change_ratio_urban_land_RCP4.5H)] = 1
+LU_nni_cat$change_ratio_urban_land_RCP8.5H[is.infinite(LU_nni_cat$change_ratio_urban_land_RCP8.5H)] = 1
+
+summary(LU_nni_cat$change_ratio_urban_land_RCP4.5G)
+summary(LU_nni_cat$change_ratio_urban_land_RCP8.5G)
+summary(LU_nni_cat$change_ratio_urban_land_RCP4.5H)
+summary(LU_nni_cat$change_ratio_urban_land_RCP8.5H)
+
+#test = LU_nni_cat[,c('COMID','urban_land_area_2010','urban_land_area_rcp8.5G','change_ratio_urban_land_RCP8.5G')]
+
+
+```
 
 
 # Change Ratio - Ag Land
@@ -3129,7 +3239,7 @@ summary(LU_nni_cat$n_crop_rem_kgsqkm_RCP4.5H)
 summary(LU_nni_cat$n_crop_rem_kgsqkm_RCP8.5H)
 
 
-write_fst(LU_nni_cat, paste0(future_dir2,'LU_nni_cat.fst'), compress = 50, uniform_encoding = TRUE)
+#write_fst(LU_nni_cat, paste0(future_dir2,'LU_nni_cat.fst'), compress = 50, uniform_encoding = TRUE)
 
 ```
 
@@ -3340,6 +3450,65 @@ write_fst(popden_cat, paste0(future_dir2,'Future_Data_COMID_PopDensity.fst'), co
 
 
 ```
+
+# Urban Fertilizer (catchment)
+```{r}
+
+# Get mass of N 2010
+LU_nni_cat$n_nonfarm_fert_kg_2010 = 
+  LU_nni_cat$n_nonfarm_fert_kgsqkm * LU_nni_cat$CatAreaSqKm # units are kg
+
+# Get mass of N in 2050
+# LU_nni_cat$n_crop_rem_kg_RCP4.5G = 
+#   LU_nni_cat$change_ratio_ag_RCP4.5G * LU_nni_cat$n_crop_rem_kg_2010
+# LU_nni_cat$n_crop_rem_kg_RCP8.5G = 
+#   LU_nni_cat$change_ratio_ag_RCP8.5G * LU_nni_cat$n_crop_rem_kg_2010
+# LU_nni_cat$n_crop_rem_kg_RCP4.5H = 
+#   LU_nni_cat$change_ratio_ag_RCP4.5H * LU_nni_cat$n_crop_rem_kg_2010
+# LU_nni_cat$n_crop_rem_kg_RCP8.5H = 
+#   LU_nni_cat$change_ratio_ag_RCP8.5H * LU_nni_cat$n_crop_rem_kg_2010
+
+LU_nni_cat$n_uf_kg_RCP4.5G = 
+  LU_nni_cat$n_uf_2017cat * LU_nni_cat$change_ratio_urban_land_RCP4.5G
+LU_nni_cat$n_uf_kg_RCP8.5G = 
+  LU_nni_cat$n_uf_2017cat * LU_nni_cat$change_ratio_urban_land_RCP8.5G
+LU_nni_cat$n_uf_kg_RCP4.5H = 
+  LU_nni_cat$n_uf_2017cat * LU_nni_cat$change_ratio_urban_land_RCP4.5H
+LU_nni_cat$n_uf_kg_RCP8.5H = 
+  LU_nni_cat$n_uf_2017cat * LU_nni_cat$change_ratio_urban_land_RCP8.5H
+
+# Get area weighted N
+LU_nni_cat$n_uf_kgsqkm_RCP4.5G = 
+  LU_nni_cat$n_uf_kg_RCP4.5G / LU_nni_cat$CatAreaSqKm
+LU_nni_cat$n_uf_kgsqkm_RCP8.5G = 
+  LU_nni_cat$n_uf_kg_RCP8.5G / LU_nni_cat$CatAreaSqKm
+LU_nni_cat$n_uf_kgsqkm_RCP4.5H = 
+  LU_nni_cat$n_uf_kg_RCP4.5H / LU_nni_cat$CatAreaSqKm
+LU_nni_cat$n_uf_kgsqkm_RCP8.5H = 
+  LU_nni_cat$n_uf_kg_RCP8.5H / LU_nni_cat$CatAreaSqKm
+
+
+
+summary(LU_nni_cat$n_uf_2017cat/LU_nni_cat$CatAreaSqKm)
+summary(LU_nni_cat$n_uf_kgsqkm_RCP4.5G)
+summary(LU_nni_cat$n_uf_kgsqkm_RCP8.5G)
+summary(LU_nni_cat$n_uf_kgsqkm_RCP4.5H)
+summary(LU_nni_cat$n_uf_kgsqkm_RCP8.5H)
+
+
+write_fst(LU_nni_cat, paste0(future_dir2,'LU_nni_cat.fst'), compress = 50, uniform_encoding = TRUE)
+
+
+#LU_nni_cat = read_fst(paste0(future_dir2,'LU_nni_cat.fst'))
+
+urban_fert = LU_nni_cat[,c('COMID','n_uf_kgsqkm_RCP4.5G','n_uf_kgsqkm_RCP8.5G',
+                           'n_uf_kgsqkm_RCP4.5H','n_uf_kgsqkm_RCP8.5H')]
+
+write_fst(urban_fert, paste0(future_dir2,'urban_fertilizer_future_cat.fst'), compress = 50, uniform_encoding = TRUE)
+
+
+```
+
 
 
 # method check
@@ -4054,12 +4223,39 @@ data_gw_huc = rf_gw3
 rf_sw = merge(viol_sw_cat,StreamCat_cats,by='COMID')
 #rf_sw = merge(rf_sw,N_treat_cat_sw,by='COMID')
 
+rf_sw$N_ag_Surp_kgsqkm_2017ws = rf_sw$n_ags_2017ws / rf_sw$WsAreaSqKm
+rf_sw$n_uf_kgsqkm_2017ws = rf_sw$n_uf_2017ws / rf_sw$WsAreaSqKm
+rf_sw$n_hw_kgsqkm_2017ws = rf_sw$n_hw_2017ws / rf_sw$WsAreaSqKm
+rf_sw$n_urb_inputs_kgsqkm_2017ws = rf_sw$n_uf_kgsqkm_2017ws + rf_sw$n_hw_kgsqkm_2017ws
 
+# keeps_sw = c("COMID","viol_freq"
+# 
+#           # Land Use
+#           ,"PopDen2010Ws","PctForest2019Ws","PctCrop2019Ws"
+#           #,"AgKffactWs","AgDrain_pctWs"#,"PctImp2016Ws"
+# 
+#           # Weather/Hydro
+#           ,"precip9120ws","tmean9120ws","BFIWs"#,"Precip_Minus_EVTWs"
+#           #,"WaterInputWs"#,"wdrw_LDWs"#,"HydrlCondWs"
+#           ,"permws"#,"runoffWs"
+# 
+#           # N Inputs
+#           ,"RockNWs","N_TW2012Ws"#,"FertWs","ManureWs","CBNFWs"
+#           ,"N_Surp_kgsqkm_2017ws"#,"n_surplus_kgsqkm"#,"n_ag_surplus_kgsqkm"#,"NANI_kgkm2_Ws"
+# 
+#           # Other
+#           ,"ElevWs","Fe2O3Ws"#,"WtDepWs","SandWs"
+#           ,"NHDslope_Pct_Ws"#,"Hillslope_PctWs"#,"S_TW2012Ws","rckdepWs"
+#           #,'Nitrate_Treatment_yn'
+# 
+#           )
+
+# Full N inputs
 keeps_sw = c("COMID","viol_freq"
 
           # Land Use
           ,"PopDen2010Ws","PctForest2019Ws","PctCrop2019Ws"
-          #,"AgKffactWs","AgDrain_pctWs"#,"PctImp2016Ws"
+          ,"AgKffactCat","AgDrain_pctCat"#,"PctImp2016Cat"
 
           # Weather/Hydro
           ,"precip9120ws","tmean9120ws","BFIWs"#,"Precip_Minus_EVTWs"
@@ -4067,38 +4263,18 @@ keeps_sw = c("COMID","viol_freq"
           ,"permws"#,"runoffWs"
 
           # N Inputs
-          ,"RockNWs","N_TW2012Ws"#,"FertWs","ManureWs","CBNFWs"
-          ,"N_Surp_kgsqkm_2017ws"#,"n_surplus_kgsqkm"#,"n_ag_surplus_kgsqkm"#,"NANI_kgkm2_Ws"
-
+          ,"RockNWs","N_TW2012Ws"
+          #,"N_Surp_kgsqkm_2017ws"#,"n_surplus_kgsqkm"#
+          ,"N_ag_Surp_kgsqkm_2017ws"#,"NANI_kgkm2_Ws"
+          #,"FertWs","ManureWs","CBNFWs"
+          ,'n_urb_inputs_kgsqkm_2017ws'
+          
           # Other
           ,"ElevWs","Fe2O3Ws"#,"WtDepWs","SandWs"
           ,"NHDslope_Pct_Ws"#,"Hillslope_PctWs"#,"S_TW2012Ws","rckdepWs"
           #,'Nitrate_Treatment_yn'
 
           )
-
-# Slimmed down
-# keeps_sw = c("COMID","viol_freq"
-# 
-#           # Land Use
-#           #,"PopDen2010Cat","PctForest2019Cat"#,"PctCrop2019Cat"
-#           #,"AgKffactCat","AgDrain_pctCat"#,"PctImp2016Cat"
-# 
-#           # Weather/Hydro
-#           ,"precip9120ws","tmean9120cat"#,"BFICat","Precip_Minus_EVTCat"
-#           #,"WaterInputCat","wdrw_LDCat"#,"HydrlCondCat"
-#           #,"permcat"#,"runoffcat"
-# 
-#           # N Inputs
-#           ,"RockNCat","N_TW2012Cat"#,"FertCat","ManureCat","CBNFCat"
-#           #,"n_surplus_kgsqkm"#,"n_ag_surplus_kgsqkm"#,"N_Surp_2017ws","NANI_kgkm2_Ws"
-#           ,"N_Surp_kgsqkm_2017ws"#,"n_ags_2017ws"
-# 
-#           # Other
-#           ,"Fe2O3Cat"#,"ElevCat"#,"WtDepCat","Hillslope_PctCat","SandCat"
-#           #,"NHDslope_Pct_Cat"#,"S_TW2012Cat","rckdepcat"
-# 
-#           )
 
 rf_sw2 = unique(na.omit(rf_sw[,keeps_sw]))
 
@@ -4112,7 +4288,8 @@ rf_sw3 = subset(rf_sw2,select=-c(COMID,viol_freq))
 nrow(rf_sw3) # 14749
 nrow(rf_sw3[rf_sw3$Viol_Class ==1,]) # 67
 
-write.csv(rf_sw2, file = paste0(future_dir2,'Dataset_RF_Model_SW_COMIDS.csv'), row.names=F)
+#write.csv(rf_sw2, file = paste0(future_dir2,'Dataset_RF_Model_SW_COMIDS.csv'), row.names=F)
+write.csv(rf_sw2, file = paste0(future_dir2,'Dataset_RF_Model_SW_COMIDS_agsurp.csv'), row.names=F)
 
 data_sw_cat_ = rf_sw2
 data_sw_cat = rf_sw3
@@ -4123,46 +4300,24 @@ data_sw_cat = rf_sw3
 ```{r}
 
 rf_gw = merge(viol_gw_cat,StreamCat_cats,by='COMID')
-#rf_gw = merge(rf_gw,N_treat_cat_gw,by='COMID')
 
-#rf_gw = merge(rf_gw,NNI17,by='HUC12')
+rf_gw$N_ag_Surp_kgsqkm_2017cat = rf_gw$n_ags_2017cat / rf_gw$CatAreaSqKm
+rf_gw$n_uf_kgsqkm_2017cat = rf_gw$n_uf_2017cat / rf_gw$CatAreaSqKm
+rf_gw$n_hw_kgsqkm_2017cat = rf_gw$n_hw_2017cat / rf_gw$CatAreaSqKm
+rf_gw$n_urb_inputs_kgsqkm_2017cat = rf_gw$n_uf_kgsqkm_2017cat + rf_gw$n_hw_kgsqkm_2017cat
 
 
-keeps_gw = c("COMID","viol_freq"
-          
-          # Land Use
-          ,"PopDen2010Cat","PctCrop2019Cat"#,"PctForest2019Cat",
-          #,"AgKffactCat"#,"AgDrain_pctCat",
-          
-          # Weather/Hydro
-          ,"precip9120cat","tmean9120cat"#,"BFICat"#,"Precip_Minus_EVTCat"
-          #,"WaterInputCat","wdrw_LDCat"#,"PctImp2016Cat"#
-          #,"permcat"#,"runoffcat"
-          ,"HydrlCondCat"
-          
-          # N Inputs
-          ,"RockNCat","N_TW2012Cat"#,"FertCat"#,"ManureCat","CBNFCat",
-          ,"N_Surp_kgsqkm_2017cat"#,"n_ags_kgsqkm_2017cat"
-          #,"n_ags_2017cat" # Ag N surp
-          
-          # Other
-          ,"WtDepCat","ElevCat","Fe2O3Cat","SandCat","Hillslope_PctCat"
-          #,"S_TW2012Cat"#,"rckdepcat" #,"NHDslope_Pct_Cat"
-          #,'Nitrate_Treatment_yn'
-
-          )
-
-# Slimmed
 # keeps_gw = c("COMID","viol_freq"
 #           
 #           # Land Use
-#           #,"PopDen2010Cat","PctForest2019Cat","PctCrop2019Cat"
+#           ,"PopDen2010Cat","PctCrop2019Cat"#,"PctForest2019Cat",
 #           #,"AgKffactCat"#,"AgDrain_pctCat",
 #           
 #           # Weather/Hydro
-#           ,"precip9120ws","tmean9120cat"#,"BFICat"#,"Precip_Minus_EVTCat"
-#           #,"WaterInputCat","wdrw_LDCat"#,"PctImp2016Cat"#"HydrlCondCat",
+#           ,"precip9120cat","tmean9120cat"#,"BFICat"#,"Precip_Minus_EVTCat"
+#           #,"WaterInputCat","wdrw_LDCat"#,"PctImp2016Cat"#
 #           #,"permcat"#,"runoffcat"
+#           ,"HydrlCondCat"
 #           
 #           # N Inputs
 #           ,"RockNCat","N_TW2012Cat"#,"FertCat"#,"ManureCat","CBNFCat",
@@ -4170,11 +4325,37 @@ keeps_gw = c("COMID","viol_freq"
 #           #,"n_ags_2017cat" # Ag N surp
 #           
 #           # Other
-#           ,"Fe2O3Cat"#,"WtDepCat","Hillslope_PctCat","ElevCat","SandCat"
+#           ,"WtDepCat","ElevCat","Fe2O3Cat","SandCat","Hillslope_PctCat"
 #           #,"S_TW2012Cat"#,"rckdepcat" #,"NHDslope_Pct_Cat"
 #           #,'Nitrate_Treatment_yn'
 # 
 #           )
+
+# With urban inputs and ag surplus
+keeps_gw = c("COMID","viol_freq"
+          
+          # Land Use
+          ,"PopDen2010Cat","PctCrop2019Cat","PctForest2019Cat"
+          ,"AgKffactCat","AgDrain_pctCat"
+          
+          # Weather/Hydro
+          ,"precip9120cat","tmean9120cat","BFICat","Precip_Minus_EVTCat"
+          ,"WaterInputCat","wdrw_LDCat"#,"PctImp2016Cat"#
+          ,"permcat"#,"runoffcat"
+          ,"HydrlCondCat"
+          
+          # N Inputs
+          ,"RockNCat","N_TW2012Cat"#,"FertCat"#,"ManureCat","CBNFCat",
+          #,"N_Surp_kgsqkm_2017cat"#,"n_ags_kgsqkm_2017cat"
+          ,'N_ag_Surp_kgsqkm_2017cat'
+          ,'n_urb_inputs_kgsqkm_2017cat'
+          
+          # Other
+          ,"WtDepCat","ElevCat","Fe2O3Cat","SandCat","Hillslope_PctCat"
+          ,"S_TW2012Cat"#,"rckdepcat" #,"NHDslope_Pct_Cat"
+          #,'Nitrate_Treatment_yn'
+
+          )
 
 rf_gw2 = unique(na.omit(rf_gw[,keeps_gw]))
 
@@ -4189,7 +4370,8 @@ nrow(rf_gw3) # 115797
 
 nrow(rf_gw3[rf_gw3$Viol_Class ==1,]) # 1745
 
-write.csv(rf_gw2, file = paste0(future_dir2,'Dataset_RF_Model_GW_COMIDS.csv'), row.names=F)
+#write.csv(rf_gw2, file = paste0(future_dir2,'Dataset_RF_Model_GW_COMIDS.csv'), row.names=F)
+write.csv(rf_gw2, file = paste0(future_dir2,'Dataset_RF_Model_GW_COMIDS_agsurp.csv'), row.names=F)
 
 data_gw_cat_ = rf_gw2
 data_gw_cat = rf_gw3
@@ -5997,13 +6179,21 @@ ggplot(data=VarImpDF,
 
 # Upload files
 ```{r}
+
+
+
 library(fst)
 library(dplyr)
 m_dir = 'C:/Users/mpennino/OneDrive - Environmental Protection Agency (EPA)/'
 data_dir = "C:/Users/MPennino/OneDrive - Environmental Protection Agency (EPA)/Projects/Data/"
 future_dir = "C:/Users/MPennino/OneDrive - Environmental Protection Agency (EPA)/Projects/StRAPs/StRAP4/SSWR.405.1_Future_DW/"
-future_dir2 = "C:/Users/MPennino/OneDrive - Environmental Protection Agency (EPA)/Projects/OASES/Data/Future_NO3/"
+#future_dir2 = "C:/Users/MPennino/OneDrive - Environmental Protection Agency (EPA)/Projects/OASES/Data/Future_NO3/"
 
+future_dir2 = "D:/Data/OASES/Future_NO3/"
+
+
+#LU_nni_cat = read_fst(paste0(future_dir2,'LU_nni_cat.fst'))
+urban_fert_rcp = read_fst(paste0(future_dir2,'urban_fertilizer_future_cat.fst'))
 
 StreamCat_cats = read_fst(paste0(future_dir2,'StreamCat_Vars_Future_Analysis.fst'))
 StreamCat_HU12 = read_fst(paste0(future_dir2,'StreamCat_Vars_Future_Analysis_HUC12.fst'))
@@ -6099,6 +6289,16 @@ NNI17$n_ag_surplus_kgsqkm =
   NNI17$n_crop_rem_kgsqkm
   
 
+# Add on urban fertilizer RCP data
+urban_fert_rcp = unique(urban_fert_rcp)
+StreamCat_cats = merge(StreamCat_cats,urban_fert_rcp , by='COMID',all.x=T)
+
+# remove duplicates
+StreamCat_cats <- StreamCat_cats %>% distinct(COMID, .keep_all = TRUE)
+NDATA_cat <- NDATA_cat %>% distinct(COMID, .keep_all = TRUE)
+
+summary(StreamCat_cats$N_Surp_kgsqkm_2017cat)
+summary(NDATA_cat$n_surp_kgsqkm_2017cat)
 
 
 ```
@@ -6109,16 +6309,19 @@ NNI17$n_ag_surplus_kgsqkm =
 library(stars)
 library(ggplot2)
 library(viridis)
-VarName = 'dryN_2010_kgNha' #  n_farm_fert_kg_2010, totalN_2010_kgNha, PopDen2010Cat
+VarName = 'n_ags_2017cat' #  n_farm_fert_kg_2010, totalN_2010_kgNha, PopDen2010Cat
 
-temp = dep_N_hu12 # NDATA_huc12, LU_nni_hu12, dep_N_hu12, popden_hu12, StreamCat_HU12
+temp = StreamCat_cats # NDATA_huc12, LU_nni_hu12, dep_N_hu12, popden_hu12, StreamCat_HU12
 temp = as.data.frame(temp)
 
 temp$Variable = temp[,VarName]
 
+# summarize by HUC12
+temp = merge(temp,Cat_HUC12,by='COMID')
+temp = temp %>% group_by(HUC12) %>% summarize(Variable = mean(Variable,na.rm=T))
+
 map1 = merge(temp,huc12_s[,c('HUC12','geometry')],by.x='HUC12',by.y='HUC12',all.x=T)
 map1 <- st_as_sf(map1) # added this because the above didn't retain geometry
-
 
 # Format rasters
 start_time <- Sys.time()
@@ -6149,10 +6352,59 @@ ggplot() +
 
 ```
 
+# Test Maps2
+```{r}
+
+library(stars)
+library(ggplot2)
+library(viridis)
+VarName = 'n_ags_2017cat' #  n_farm_fert_kg_2010, totalN_2010_kgNha, PopDen2010Cat
+
+temp = StreamCat_cats # NDATA_huc12, LU_nni_hu12, dep_N_hu12, popden_hu12, StreamCat_HU12
+temp = as.data.frame(temp)
+
+temp$Variable = temp[,VarName]
+
+# summarize by HUC12
+temp = merge(temp,Cat_HUC12,by='COMID')
+temp = temp %>% group_by(HUC12) %>% summarize(Variable = mean(Variable,na.rm=T))
+
+map1 = merge(temp,huc12_s[,c('HUC12','geometry')],by.x='HUC12',by.y='HUC12',all.x=T)
+map1 <- st_as_sf(map1) # added this because the above didn't retain geometry
+
+# Format rasters
+start_time <- Sys.time()
+map2<-st_rasterize(map1[,"Variable"],
+                     st_as_stars(st_bbox(states_conus),
+                                 dx = 5000, dy = 5000, values=NA_real_), na.rm=T)
+end_time <- Sys.time(); end_time - start_time
+# Time difference of 12.87713 secs
+
+ggplot()+
+  geom_stars(data=map2, aes(fill=Variable))+
+  geom_sf(fill='transparent', data = states_conus, color='black') +
+  # scale_color_viridis(option="magma",name=""
+  #                     #,limits = c(0, 1)
+  #                     )+ # options: viridis, magma, plasma
+  binned_scale(aesthetics = "fill",
+               palette=function(x) c("#5E4FA2","#3288BD","#66C2A5","#ABDDA4","#E6F598",
+                                     "#FEE08B","#FDAE61","#F46D43","#D53E4F","#9E0142"),
+               breaks=c(-1000, 0, 1000, 2000, 3000, 5000, 30000, 50000)) +
+  theme (axis.text = element_blank(), axis.title = element_blank(), 
+         panel.background = element_blank(), axis.ticks = element_blank(), 
+         legend.text = element_text(size = 14), legend.title = element_text(size = 14))+
+  #ggtitle(map_title)+
+  theme(plot.title = element_text(hjust=0.5))+
+  labs(fill="kg/sqkm")
+
+
+```
+
 
 # Watershed Accumulated Future Variables
 ```{r}
 library(arrow)
+library(dplyr)
 # tempC_acc = read.csv(paste0(future_dir2,'Ws_Accum_Weighted_Future_TempC_vars.csv'))
 # precip_acc = read.csv(paste0(future_dir2,'Ws_Accum_Weighted_Future_Precip_vars.csv'))
 # NNI_acc = read.csv(paste0(future_dir2,'Ws_Accum_Future_NNI_Vars.csv'))
@@ -6176,6 +6428,10 @@ tempC_acc <- read_parquet(paste0(future_dir2,"Ws_Accum_Future_TempC_vars.parquet
 
 sp_acc <- read_parquet(paste0(future_dir2,"Ws_Accum_Future_SPMODEL_Crop_Forest_vars.parquet"))
 
+uf_acc <- read_parquet(paste0(future_dir2,"Ws_Accum_Future_Urban_Fertilizer_vars.parquet"))
+
+
+
 sp_acc2 <- sp_acc %>% 
   rename(
     ws_crop_Pct_2050_rcp4.5G_sp = ws_ag_Pct_2050_rcp4.5G,
@@ -6189,6 +6445,7 @@ sp_acc2 <- sp_acc %>%
   )
 
 sp_acc2 = subset(sp_acc2, select=-c(n_up))
+uf_acc = subset(uf_acc, select=-c(n_up))
 
 temp <- grep("ws_", names(tempC_acc), value = TRUE) # pull out kgsqkm fields
 tempC_acc2 = tempC_acc[,c('COMID',temp)]
@@ -6215,14 +6472,15 @@ rm(tempC_acc); rm(precip_acc); rm(NNI_acc); rm(Ndep_acc); rm(Pct_acc); rm(Pop_ac
 gc()
 
 # Remove un-need fields (since using spatial version now)
-Pct_acc2 = Pct_acc2 %>% select(-contains("crop_pasture")) # remove fields containing
-Pct_acc2 = Pct_acc2 %>% select(-contains("_forest")) # remove fields containing
+Pct_acc2 = as.data.frame(Pct_acc2)
+Pct_acc2 = Pct_acc2 %>% dplyr::select(-contains("crop_pasture")) # remove fields containing
+Pct_acc2 = Pct_acc2 %>% dplyr::select(-contains("_forest")) # remove fields containing
 gc()
 
 # remove unneeded fields
-tempC_acc2 = tempC_acc2 %>% select(-contains("_byN")) # remove fields containing
-precip_acc2 = precip_acc2 %>% select(-contains("_byN")) # remove fields containing
-Ndep_acc2 = Ndep_acc2 %>% select(-contains("2050ref")) # remove fields containing
+tempC_acc2 = tempC_acc2 %>% dplyr::select(-contains("_byN")) # remove fields containing
+precip_acc2 = precip_acc2 %>% dplyr::select(-contains("_byN")) # remove fields containing
+Ndep_acc2 = Ndep_acc2 %>% dplyr::select(-contains("2050ref")) # remove fields containing
 
 ws_vars = unique(merge(tempC_acc2,precip_acc2,by='COMID'))
 ws_vars = unique(merge(ws_vars,NNI_acc2,by='COMID'))
@@ -6230,15 +6488,16 @@ ws_vars = unique(merge(ws_vars,Ndep_acc2,by='COMID'))
 ws_vars = unique(merge(ws_vars,Pct_acc2,by='COMID'))
 ws_vars = unique(merge(ws_vars,Pop_acc2,by='COMID'))
 ws_vars = unique(merge(ws_vars,sp_acc2,by='COMID'))
+ws_vars = unique(merge(ws_vars,uf_acc,by='COMID'))
 
 gc()
 
-summary(ws_vars$ws_precip_2050_mm_RCP4.5GISS)
+summary(ws_vars$ws_precip_2050_mm_byarea_RCP4.5GISS)
 
 ```
 
 
-# Save as parquet
+# Save as CURRENT
 * So that I can upload in python
 ```{r}
 
@@ -6259,10 +6518,23 @@ keeps1 = c('COMID','PopDen2010Ws', 'PctForest2019Ws', 'PctCrop2019Ws', 'precip91
               'Precip_Minus_EVTWs','WaterInputWs','wdrw_LDWs',
               'permws','runoffws','RockNWs','Fe2O3Ws','SandWs',
               'NHDslope_Pct_Ws','WtDepWs','Hillslope_PctWs','HydrlCondWs',
-       'S_TW2012Cat','S_TW2012Ws','rckdepcat','rckdepws')
+       'S_TW2012Cat','S_TW2012Ws','rckdepcat','rckdepws',
+       'CatAreaSqKm','WsAreaSqKm','n_hw_2017cat','n_hw_2017ws',
+       'n_ags_2017cat','n_ags_2017ws','n_uf_2017cat','n_uf_2017ws')
 
 predCat_cur = StreamCat_cats[,keeps1]
 predHUC_cur = merge(StreamCat_HU12,NNI17[,c("HUC12","n_surplus_kgsqkm","n_ag_surplus_kgsqkm")],by='HUC12')
+
+predCat_cur$N_ag_Surp_kgsqkm_2017ws = predCat_cur$n_ags_2017ws / predCat_cur$WsAreaSqKm
+predCat_cur$n_uf_kgsqkm_2017ws = predCat_cur$n_uf_2017ws / predCat_cur$WsAreaSqKm
+predCat_cur$n_hw_kgsqkm_2017ws = predCat_cur$n_hw_2017ws / predCat_cur$WsAreaSqKm
+predCat_cur$n_urb_inputs_kgsqkm_2017ws = predCat_cur$n_uf_kgsqkm_2017ws + predCat_cur$n_hw_kgsqkm_2017ws
+
+predCat_cur$N_ag_Surp_kgsqkm_2017cat = predCat_cur$n_ags_2017cat / predCat_cur$CatAreaSqKm
+predCat_cur$n_uf_kgsqkm_2017cat = predCat_cur$n_uf_2017cat / predCat_cur$CatAreaSqKm
+predCat_cur$n_hw_kgsqkm_2017cat = predCat_cur$n_hw_2017cat / predCat_cur$CatAreaSqKm
+predCat_cur$n_urb_inputs_kgsqkm_2017cat = predCat_cur$n_uf_kgsqkm_2017cat + predCat_cur$n_hw_kgsqkm_2017cat
+
 
 # Save data frame as a Parquet file
 ##arrow::write_parquet(predHUC_cur, paste0(future_dir2,"current_NO3_predictors_HUC12.parquet"))
@@ -6270,7 +6542,7 @@ arrow::write_parquet(predCat_cur, paste0(future_dir2,"current_NO3_predictors_cat
 
 ##write.csv(predHUC_cur, paste0(data_dir,"current_NO3_predictors_HUC12.csv"), row.names=F)
 
-arrow::write_parquet(NDATA_cat, paste0(future_dir2,"Future_NO3_predictors_catchments.parquet"))
+#arrow::write_parquet(NDATA_cat, paste0(future_dir2,"Future_NO3_predictors_catchments.parquet"))
 
 
 ```
@@ -7172,11 +7444,13 @@ statkeeps2 = c('COMID','ElevCat','AgKffactCat','AgDrain_pctCat','BFICat',
               'PopDen2010Ws','PctForest2019Ws','precip9120ws','precip9120cat',
               'tmean9120ws','N_TW2012Ws','FertWs','PopDen2010Cat',
               'ManureWs','CBNFWs','PctCrop2019Cat','PctCrop2019Ws',
-              'PctForest2019Cat','tmean9120cat','N_TW2012Cat'
+              'PctForest2019Cat','tmean9120cat','N_TW2012Cat',
+              'n_ags_2017cat','n_ags_2017ws','S_TW2012Cat','S_TW2012Ws'
               
               )
 
 statkeeps2a = c('COMID','CatAreaSqKm','WsAreaSqKm',
+                
                 'n_uf_2017cat','n_uf_2017ws',
                 'n_cr_2017cat','n_ff_2017cat','n_lw_2017cat','n_cf_2017cat',
                 'n_cr_2017ws','n_ff_2017ws','n_lw_2017ws','n_cf_2017ws',
@@ -7187,6 +7461,17 @@ statkeeps2a = c('COMID','CatAreaSqKm','WsAreaSqKm',
 
 scen_NUE_HUC = merge(NDATA_huc12,StreamCat_HU12[,statkeeps1],by='HUC12')
 scen_NUE_CAT = merge(NDATA_cat[,statkeeps2a],StreamCat_cats[,statkeeps2],by='COMID')
+
+scen_NUE_CAT$N_ag_Surp_kgsqkm_2017cat = scen_NUE_CAT$n_ags_2017cat / scen_NUE_CAT$CatAreaSqKm
+scen_NUE_CAT$n_uf_kgsqkm_2017cat = scen_NUE_CAT$n_uf_2017cat / scen_NUE_CAT$CatAreaSqKm
+scen_NUE_CAT$n_hw_kgsqkm_2017cat = scen_NUE_CAT$n_hw_2017cat / scen_NUE_CAT$CatAreaSqKm
+scen_NUE_CAT$n_urb_inputs_kgsqkm_2017cat = scen_NUE_CAT$n_uf_kgsqkm_2017cat + scen_NUE_CAT$n_hw_kgsqkm_2017cat
+
+scen_NUE_CAT$N_ag_Surp_kgsqkm_2017ws = scen_NUE_CAT$n_ags_2017ws / scen_NUE_CAT$WsAreaSqKm
+scen_NUE_CAT$n_uf_kgsqkm_2017ws = scen_NUE_CAT$n_uf_2017ws / scen_NUE_CAT$WsAreaSqKm
+scen_NUE_CAT$n_hw_kgsqkm_2017ws = scen_NUE_CAT$n_hw_2017ws / scen_NUE_CAT$WsAreaSqKm
+scen_NUE_CAT$n_urb_inputs_kgsqkm_2017ws = scen_NUE_CAT$n_uf_kgsqkm_2017ws + scen_NUE_CAT$n_hw_kgsqkm_2017ws
+
 
 scen_NUE_HUC$NUE = scen_NUE_HUC$n_crop_rem_kg_2010 / (scen_NUE_HUC$n_farm_fert_kg_2010 +
                                                     scen_NUE_HUC$n_manure_kg_2010 +
@@ -7351,6 +7636,10 @@ scen_NUE_CAT$n_ag_surp_kgsqkm_2017cat = scen_NUE_CAT$N_ag_surp_kgsqkm_catNUE15
 scen_NUE_CAT$N_Surp_kgsqkm_2017ws = scen_NUE_CAT$N_surp_kgsqkm_wsNUE15
 scen_NUE_CAT$n_ag_surp_kgsqkm_2017ws = scen_NUE_CAT$N_ag_surp_kgsqkm_wsNUE15
 
+scen_NUE_CAT$N_ag_Surp_kgsqkm_2017cat = scen_NUE_CAT$N_ag_surp_kgsqkm_catNUE15
+scen_NUE_CAT$N_ag_Surp_kgsqkm_2017ws = scen_NUE_CAT$N_ag_surp_kgsqkm_wsNUE15
+
+
 
 summary(NDATA_huc12$N_surp_kgsqkm)
 summary(scen_NUE_HUC$N_surp_kgsqkm_NUE15)
@@ -7362,8 +7651,8 @@ summary(NDATA_cat$n_surp_kgsqkm_2017ws)
 summary(scen_NUE_CAT$N_surp_kgsqkm_wsNUE15)
 summary(scen_NUE_CAT$N_surp_kgsqkm_wsNUE15.)
 
-nrow(NDATA_cat[complete.cases(NDATA_cat[,c("n_surp_kgsqkm_2017ws")]),] ) # 2644008
-nrow(scen_NUE_CAT[complete.cases(scen_NUE_CAT[,c("N_surp_kgsqkm_wsNUE15")]),] ) # 2644024
+#nrow(NDATA_cat[complete.cases(NDATA_cat[,c("n_surp_kgsqkm_2017ws")]),] ) # 2644008
+#nrow(scen_NUE_CAT[complete.cases(scen_NUE_CAT[,c("N_surp_kgsqkm_wsNUE15")]),] ) # 2644024
 
 
 #write_fst(scen_NUE_HUC, paste0(future_dir,'Data/Scenario_NUE_Incr_Dataset_HUC12.fst'), compress = 50, uniform_encoding = TRUE)
@@ -7902,11 +8191,23 @@ statkeeps2 = c('COMID','ElevCat','AgKffactCat','AgDrain_pctCat','BFICat',
               'PopDen2010Ws','PctForest2019Ws','precip9120ws','precip9120cat',
               'tmean9120ws','N_TW2012Ws','FertWs',#'PopDen2010Cat',
               'ManureWs','CBNFWs','PctForest2019Cat','N_TW2012Cat',
-              'tmean9120cat','FertCat','ManureCat','CBNFCat','PctCrop2019Cat','PctCrop2019Ws')
+              'tmean9120cat','FertCat','ManureCat','CBNFCat','PctCrop2019Cat','PctCrop2019Ws',
+              'n_ags_2017cat','n_ags_2017ws','S_TW2012Cat','S_TW2012Ws')
 
 scen_prod_HUC = merge(NDATA_huc12,StreamCat_HU12[,statkeeps1],by='HUC12')
 scen_prod_CAT = merge(NDATA_cat,StreamCat_cats[,statkeeps2],by='COMID')
 
+scen_prod_CAT$N_ag_Surp_kgsqkm_2017cat = scen_prod_CAT$n_ags_2017cat / scen_prod_CAT$CatAreaSqKm
+scen_prod_CAT$n_uf_kgsqkm_2017cat = scen_prod_CAT$n_uf_2017cat / scen_prod_CAT$CatAreaSqKm
+scen_prod_CAT$n_hw_kgsqkm_2017cat = scen_prod_CAT$n_hw_2017cat / scen_prod_CAT$CatAreaSqKm
+scen_prod_CAT$n_urb_inputs_kgsqkm_2017cat = scen_prod_CAT$n_uf_kgsqkm_2017cat + scen_prod_CAT$n_hw_kgsqkm_2017cat
+
+scen_prod_CAT$N_ag_Surp_kgsqkm_2017ws = scen_prod_CAT$n_ags_2017ws / scen_prod_CAT$WsAreaSqKm
+scen_prod_CAT$n_uf_kgsqkm_2017ws = scen_prod_CAT$n_uf_2017ws / scen_prod_CAT$WsAreaSqKm
+scen_prod_CAT$n_hw_kgsqkm_2017ws = scen_prod_CAT$n_hw_2017ws / scen_prod_CAT$WsAreaSqKm
+scen_prod_CAT$n_urb_inputs_kgsqkm_2017ws = scen_prod_CAT$n_uf_kgsqkm_2017ws + scen_prod_CAT$n_hw_kgsqkm_2017ws
+
+#summary(scen_prod_CAT$n_urb_inputs_kgsqkm_2017ws)
 
 # scen_prod_HUC$N_inputs = 
 #   scen_prod_HUC$totalN_2016_kgNha *100 + # convert from ha to km2 
@@ -8241,7 +8542,8 @@ statkeeps2 = c('COMID','ElevCat','AgKffactCat','AgDrain_pctCat','BFICat',
               'PopDen2010Ws','PctForest2019Ws','precip9120ws','precip9120cat',
               'tmean9120ws','N_TW2012Ws','FertWs','PopDen2010Cat',
               'ManureWs','CBNFWs','PctCrop2019Cat','PctCrop2019Ws',
-              'PctForest2019Cat','tmean9120cat','N_TW2012Cat'
+              'PctForest2019Cat','tmean9120cat','N_TW2012Cat',
+              'n_ags_2017cat','n_ags_2017ws','S_TW2012Cat','S_TW2012Ws'
               
               )
 
@@ -8257,6 +8559,17 @@ statkeeps2a = c('COMID','CatAreaSqKm','WsAreaSqKm',
 scen_p55n15_HUC = merge(NDATA_huc12,StreamCat_HU12[,statkeeps1],by='HUC12')
 scen_p55n15_CAT = merge(NDATA_cat[,statkeeps2a],StreamCat_cats[,statkeeps2],by='COMID')
 
+scen_p55n15_CAT$N_ag_Surp_kgsqkm_2017cat = scen_p55n15_CAT$n_ags_2017cat / scen_p55n15_CAT$CatAreaSqKm
+scen_p55n15_CAT$n_uf_kgsqkm_2017cat = scen_p55n15_CAT$n_uf_2017cat / scen_p55n15_CAT$CatAreaSqKm
+scen_p55n15_CAT$n_hw_kgsqkm_2017cat = scen_p55n15_CAT$n_hw_2017cat / scen_p55n15_CAT$CatAreaSqKm
+scen_p55n15_CAT$n_urb_inputs_kgsqkm_2017cat = scen_p55n15_CAT$n_uf_kgsqkm_2017cat + scen_p55n15_CAT$n_hw_kgsqkm_2017cat
+
+scen_p55n15_CAT$N_ag_Surp_kgsqkm_2017ws = scen_p55n15_CAT$n_ags_2017ws / scen_p55n15_CAT$WsAreaSqKm
+scen_p55n15_CAT$n_uf_kgsqkm_2017ws = scen_p55n15_CAT$n_uf_2017ws / scen_p55n15_CAT$WsAreaSqKm
+scen_p55n15_CAT$n_hw_kgsqkm_2017ws = scen_p55n15_CAT$n_hw_2017ws / scen_p55n15_CAT$WsAreaSqKm
+scen_p55n15_CAT$n_urb_inputs_kgsqkm_2017ws = scen_p55n15_CAT$n_uf_kgsqkm_2017ws + scen_p55n15_CAT$n_hw_kgsqkm_2017ws
+
+
 scen_p55n15_HUC$NUE = scen_p55n15_HUC$n_crop_rem_kg_2010 / (scen_p55n15_HUC$n_farm_fert_kg_2010 +
                                                     scen_p55n15_HUC$n_manure_kg_2010 +
                                                     scen_p55n15_HUC$n_crop_fix_kg_2010)
@@ -8266,6 +8579,7 @@ scen_p55n15_CAT$NUEcat = scen_p55n15_CAT$n_cr_2017cat / (scen_p55n15_CAT$n_ff_20
 scen_p55n15_CAT$NUEws = scen_p55n15_CAT$n_cr_2017ws / (scen_p55n15_CAT$n_ff_2017ws +
                                                     scen_p55n15_CAT$n_lw_2017ws +
                                                     scen_p55n15_CAT$n_cf_2017ws)
+
 
 summary(scen_p55n15_CAT$NUEcat) # over a million NAs
 
@@ -8369,7 +8683,13 @@ scen_p55n15_CAT$n_ag_surp_kgsqkm_2017cat = scen_p55n15_CAT$N_ag_surp_kgsqkm_p55n
 scen_p55n15_CAT$N_Surp_kgsqkm_2017ws = scen_p55n15_CAT$N_surp_kgsqkm_p55n15ws
 scen_p55n15_CAT$n_ag_surp_kgsqkm_2017ws = scen_p55n15_CAT$N_ag_surp_kgsqkm_p55n15ws
 
-write_parquet(scen_p55n15_HUC, paste0(future_dir2,'Scenario_Prod55_NUE15_Dataset_HUC12.parquet'))
+
+scen_p55n15_CAT$N_ag_Surp_kgsqkm_2017cat = scen_p55n15_CAT$N_ag_surp_kgsqkm_p55n15cat
+scen_p55n15_CAT$N_ag_Surp_kgsqkm_2017ws = scen_p55n15_CAT$N_ag_surp_kgsqkm_p55n15ws
+
+
+
+#write_parquet(scen_p55n15_HUC, paste0(future_dir2,'Scenario_Prod55_NUE15_Dataset_HUC12.parquet'))
 write_parquet(scen_p55n15_CAT, paste0(future_dir2,'Scenario_Prod55_NUE15_Dataset_Cat.parquet'))
 
 
@@ -8641,6 +8961,195 @@ summary(scen_prod_HUC3$N_surp_kgsqkm_p55n15)
 
 ```
 
+# Test Map Current N Surp
+```{r}
+
+library(stars)
+library(ggplot2)
+library(viridis)
+VarName = 'N_Surp_kgsqkm_2017cat' #  n_farm_fert_kg_2010, totalN_2010_kgNha, PopDen2010Cat
+
+temp = StreamCat_cats # NDATA_huc12, LU_nni_hu12, dep_N_hu12, popden_hu12, StreamCat_HU12
+temp = as.data.frame(temp)
+
+temp$Variable = temp[,VarName]
+
+# summarize by HUC12
+temp = merge(temp,Cat_HUC12,by='COMID')
+temp = temp %>% group_by(HUC12) %>% summarize(Variable = mean(Variable,na.rm=T))
+
+map1 = merge(temp,huc12_s[,c('HUC12','geometry')],by.x='HUC12',by.y='HUC12',all.x=T)
+map1 <- st_as_sf(map1) # added this because the above didn't retain geometry
+
+# Format rasters
+start_time <- Sys.time()
+map2<-st_rasterize(map1[,"Variable"],
+                     st_as_stars(st_bbox(states_conus),
+                                 dx = 5000, dy = 5000, values=NA_real_), na.rm=T)
+end_time <- Sys.time(); end_time - start_time
+# Time difference of 12.87713 secs
+
+# ggplot() +
+#   geom_stars(data=map2, aes(fill=Variable))+
+#   geom_sf(data=states_conus,fill=NA,color='black')+
+#   scale_fill_viridis(option="turbo",name=VarName, na.value = "white"
+#                       #limits = c(0, 1)
+#                       )+ # options: viridis, magma, plasma
+#   theme(panel.background = element_blank())+ # remove grey background
+#   theme(axis.text = element_blank())+ # remove axis text
+#   theme(axis.ticks = element_blank())+ # remove axis text
+#   theme(plot.title = element_text(hjust=0.5))+
+#   #ggtitle(map_title)+
+# 
+#   theme(
+#     panel.background = element_rect(fill = "white", color = NA),     # Remove background
+#     panel.grid = element_blank(),     # Remove gridlines
+#     axis.text = element_blank(),     # Remove Axis ticks/text/titles
+#     axis.ticks = element_blank(),
+#     axis.title = element_blank())
+
+ggplot()+
+  geom_stars(data=map2, aes(fill=Variable))+
+  geom_sf(fill='transparent', data = states_conus, color='black') +
+  # scale_color_viridis(option="magma",name=""
+  #                     #,limits = c(0, 1)
+  #                     )+ # options: viridis, magma, plasma
+  binned_scale(aesthetics = "fill",
+               palette=function(x) c("#5E4FA2","#3288BD","#66C2A5","#ABDDA4","#E6F598",
+                                     "#FEE08B","#FDAE61","#F46D43","#D53E4F","#9E0142"),
+               breaks=c(-1000, 0, 1000, 2000, 3000, 5000, 30000, 50000)) +
+  theme (axis.text = element_blank(), axis.title = element_blank(), 
+         panel.background = element_blank(), axis.ticks = element_blank(), 
+         legend.text = element_text(size = 14), legend.title = element_text(size = 14))+
+  #ggtitle(map_title)+
+  theme(plot.title = element_text(hjust=0.5))+
+  labs(fill="kg/sqkm")
+
+```
+
+# Test Map Prod 55
+```{r}
+
+library(stars)
+library(ggplot2)
+library(viridis)
+VarName = 'N_Surp_kgsqkm_2017cat' #  n_farm_fert_kg_2010, totalN_2010_kgNha, PopDen2010Cat
+
+temp = scen_prod_CAT # NDATA_huc12, LU_nni_hu12, dep_N_hu12, popden_hu12, StreamCat_HU12
+temp = as.data.frame(temp)
+
+temp$Variable = temp[,VarName]
+
+# summarize by HUC12
+temp = merge(temp,Cat_HUC12,by='COMID')
+temp = temp %>% group_by(HUC12) %>% summarize(Variable = mean(Variable,na.rm=T))
+
+map1 = merge(temp,huc12_s[,c('HUC12','geometry')],by.x='HUC12',by.y='HUC12',all.x=T)
+map1 <- st_as_sf(map1) # added this because the above didn't retain geometry
+
+# Format rasters
+start_time <- Sys.time()
+map2<-st_rasterize(map1[,"Variable"],
+                     st_as_stars(st_bbox(states_conus),
+                                 dx = 5000, dy = 5000, values=NA_real_), na.rm=T)
+end_time <- Sys.time(); end_time - start_time
+# Time difference of 12.87713 secs
+
+# ggplot() +
+#   geom_stars(data=map2, aes(fill=Variable))+
+#   geom_sf(data=states_conus,fill=NA,color='black')+
+#   scale_fill_viridis(option="turbo",name=VarName, na.value = "white"
+#                       #limits = c(0, 1)
+#                       )+ # options: viridis, magma, plasma
+#   theme(panel.background = element_blank())+ # remove grey background
+#   theme(axis.text = element_blank())+ # remove axis text
+#   theme(axis.ticks = element_blank())+ # remove axis text
+#   theme(plot.title = element_text(hjust=0.5))+
+#   #ggtitle(map_title)+
+# 
+#   theme(
+#     panel.background = element_rect(fill = "white", color = NA),     # Remove background
+#     panel.grid = element_blank(),     # Remove gridlines
+#     axis.text = element_blank(),     # Remove Axis ticks/text/titles
+#     axis.ticks = element_blank(),
+#     axis.title = element_blank())
+
+ggplot()+
+  geom_stars(data=map2, aes(fill=Variable))+
+  geom_sf(fill='transparent', data = states_conus, color='black') +
+  # scale_color_viridis(option="magma",name=""
+  #                     #,limits = c(0, 1)
+  #                     )+ # options: viridis, magma, plasma
+  binned_scale(aesthetics = "fill",
+               palette=function(x) c("#5E4FA2","#3288BD","#66C2A5","#ABDDA4","#E6F598",
+                                     "#FEE08B","#FDAE61","#F46D43","#D53E4F","#9E0142"),
+               breaks=c(-1000, 0, 1000, 2000, 3000, 5000, 30000, 50000)) +
+  theme (axis.text = element_blank(), axis.title = element_blank(), 
+         panel.background = element_blank(), axis.ticks = element_blank(), 
+         legend.text = element_text(size = 14), legend.title = element_text(size = 14))+
+  #ggtitle(map_title)+
+  theme(plot.title = element_text(hjust=0.5))+
+  labs(fill="kg/sqkm")
+
+```
+
+# Map Change in Prod for N Surp
+```{r}
+
+scen_prod_CAT$N_Surp_kgsqkm_2017cat_prod55 = scen_prod_CAT$N_Surp_kgsqkm_2017cat
+
+diffmap = merge(StreamCat_cats[,c('COMID','N_Surp_kgsqkm_2017cat')],
+                scen_prod_CAT[,c('COMID','N_Surp_kgsqkm_2017cat_prod55')],by='COMID')
+
+summary(diffmap$N_Surp_kgsqkm_2017cat)
+summary(diffmap$N_Surp_kgsqkm_2017cat_prod55)
+
+
+diffmap$chng = diffmap$N_Surp_kgsqkm_2017cat_prod55 - diffmap$N_Surp_kgsqkm_2017cat
+
+VarName = 'chng' #  n_farm_fert_kg_2010, totalN_2010_kgNha, PopDen2010Cat
+
+temp = diffmap # NDATA_huc12, LU_nni_hu12, dep_N_hu12, popden_hu12, StreamCat_HU12
+temp = as.data.frame(temp)
+
+temp$Variable = temp[,VarName]
+summary(temp$Variable)
+
+
+# summarize by HUC12
+temp = merge(temp,Cat_HUC12,by='COMID')
+temp = temp %>% group_by(HUC12) %>% summarize(Variable = mean(Variable,na.rm=T))
+
+map1 = merge(temp,huc12_s[,c('HUC12','geometry')],by.x='HUC12',by.y='HUC12',all.x=T)
+map1 <- st_as_sf(map1) # added this because the above didn't retain geometry
+
+# Format rasters
+start_time <- Sys.time()
+map2<-st_rasterize(map1[,"Variable"],
+                     st_as_stars(st_bbox(states_conus),
+                                 dx = 5000, dy = 5000, values=NA_real_), na.rm=T)
+end_time <- Sys.time(); end_time - start_time
+# Time difference of 12.87713 secs
+
+
+ggplot()+
+  geom_stars(data=map2, aes(fill=Variable))+
+  geom_sf(fill='transparent', data = states_conus, color='black') +
+  # scale_color_viridis(option="magma",name=""
+  #                     #,limits = c(0, 1)
+  #                     )+ # options: viridis, magma, plasma
+  binned_scale(aesthetics = "fill",
+               palette=function(x) c("#5E4FA2","#3288BD","#66C2A5","#ABDDA4","#E6F598",
+                                     "#FEE08B","#FDAE61","#F46D43","#D53E4F","#9E0142"),
+               breaks=c(-50000,-1000, -50, 0, 50, 1000, 10000, 50000, 100000)) +
+  theme (axis.text = element_blank(), axis.title = element_blank(), 
+         panel.background = element_blank(), axis.ticks = element_blank(), 
+         legend.text = element_text(size = 14), legend.title = element_text(size = 14))+
+  #ggtitle(map_title)+
+  theme(plot.title = element_text(hjust=0.5))+
+  labs(fill="kg/sqkm")
+
+```
 
 #--
 
@@ -8789,7 +9298,7 @@ predCat_all_45G1 = merge(predCat_fut[,keeps1],StreamCat_cats[,statkeeps],by='COM
 
 ```
 
-#**a.Prod & Future Scenario (with current NUE)
+#**a.Prod & Future (4.5G) Scenario (with current NUE)
 * 55% increase in Productivity, 0% increase in NUE and Future Scenario 4.5G
 ```{r}
 
@@ -8798,14 +9307,32 @@ predCat_all_45G1 = merge(predCat_fut[,keeps1],StreamCat_cats[,statkeeps],by='COM
 PRO_INCR = 1.55
 #()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()
 
-predCat_fut = NDATA_cat 
+keep1 = c('COMID','n_ags_2017ws','n_ags_2017cat')#,
+          #'CatAreaSqKm','WsAreaSqKm')
+
+#predCat_fut = NDATA_cat 
+predCat_fut <- inner_join(NDATA_cat, StreamCat_cats[,keep1], by = "COMID")
 predCat_fut <- inner_join(predCat_fut, prec_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, temp_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, imprv_cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, ws_vars, by = "COMID")
+predCat_fut <- inner_join(predCat_fut, urban_fert_rcp, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, sp_data2, by = "COMID")
 predCat_fut <- predCat_fut %>% distinct()
 gc()
+
+
+# Current urban inputs
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ags_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017cat = predCat_fut$n_uf_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017cat = predCat_fut$n_hw_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_uf_kgsqkm_2017cat + predCat_fut$n_hw_kgsqkm_2017cat
+
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$n_ags_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017ws = predCat_fut$n_uf_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017ws = predCat_fut$n_hw_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_uf_kgsqkm_2017ws + predCat_fut$n_hw_kgsqkm_2017ws
+
 
 
 # Using Current Inputs and Outputs to calculate NUE
@@ -8861,6 +9388,7 @@ summary(predCat_fut$N_ag_inputs_kgsqkm_p55ws)
 predCat_fut$N_surp_kgsqkm_RCP_p55cat = 
   predCat_fut$N_ag_inputs_kgsqkm_p55cat +
   predCat_fut$totalN_2050ctl_kgNha * 100 + # convert from ha to km2 # 
+  predCat_fut$n_uf_kgsqkm_RCP4.5G +
   predCat_fut$n_human_food_waste_kgsqkm_RCP4.5G -  # 
   predCat_fut$n_crop_rem_kgsqkm_RCP4.5G * 1.55 # also have to increase CR # 
 
@@ -8871,6 +9399,7 @@ predCat_fut$N_ag_surp_kgsqkm_RCP_p55cat =
 predCat_fut$N_surp_kgsqkm_RCP_p55ws = 
   predCat_fut$N_ag_inputs_kgsqkm_p55ws +  
   predCat_fut$ws_totalN_2050ctl_kgNha * 100 + # convert from ha to km2 
+  predCat_fut$ws_n_uf_kgsqkm_RCP4.5G +
   predCat_fut$ws_n_human_food_waste_kgsqkm_RCP4.5G - 
   predCat_fut$ws_n_crop_rem_kgsqkm_RCP4.5G  * 1.55 # also have to increase CR
 
@@ -8878,12 +9407,25 @@ predCat_fut$N_ag_surp_kgsqkm_RCP_p55ws =
   predCat_fut$N_ag_inputs_kgsqkm_p55ws -  
   predCat_fut$ws_n_crop_rem_kgsqkm_RCP4.5G * 1.55 # also have to increase CR
 
-
 summary(predCat_fut$N_surp_kgsqkm_RCP_p55ws)
 summary(predCat_fut$n_surp_kgsqkm_2017ws)
 
+# Future urban inputs
+predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_cat = 
+  predCat_fut$n_uf_kgsqkm_RCP4.5G + 
+  predCat_fut$n_human_food_waste_kgsqkm_RCP4.5G
+predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_ws = 
+  predCat_fut$ws_n_uf_kgsqkm_RCP4.5G + 
+  predCat_fut$ws_n_human_food_waste_kgsqkm_RCP4.5G
+
 
 #Generate Prediction Dataset
+
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$N_ag_surp_kgsqkm_RCP_p55cat
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$N_ag_surp_kgsqkm_RCP_p55ws
+
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_cat
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_ws
 
 predCat_fut$N_Surp_kgsqkm_2017cat = predCat_fut$N_surp_kgsqkm_RCP_p55cat
 predCat_fut$n_ag_surp_kgsqkm_2017cat = predCat_fut$N_ag_surp_kgsqkm_RCP_p55cat
@@ -8955,7 +9497,7 @@ write_parquet(predCat_prod_45G, paste0(future_dir2,'Scenario_RCP45G_Prod55_NUE0_
 
 ```
 
-#**b.Prod & Future Scenario (with current NUE)
+#**b.Prod & Future (8.5H) Scenario (with current NUE)
 * 55% increase in Productivity, 0% increase in NUE and Future Scenario 8.5H
 ```{r}
 
@@ -8964,14 +9506,30 @@ write_parquet(predCat_prod_45G, paste0(future_dir2,'Scenario_RCP45G_Prod55_NUE0_
 PRO_INCR = 1.55
 #()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()
 
-predCat_fut = NDATA_cat 
+keep1 = c('COMID','n_ags_2017ws','n_ags_2017cat')#,
+
+#predCat_fut = NDATA_cat 
+predCat_fut <- inner_join(NDATA_cat, StreamCat_cats[,keep1], by = "COMID")
 predCat_fut <- inner_join(predCat_fut, prec_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, temp_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, imprv_cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, ws_vars, by = "COMID")
+predCat_fut <- inner_join(predCat_fut, urban_fert_rcp, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, sp_data2, by = "COMID")
 predCat_fut <- predCat_fut %>% distinct()
 gc()
+
+# Current urban inputs
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ags_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017cat = predCat_fut$n_uf_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017cat = predCat_fut$n_hw_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_uf_kgsqkm_2017cat + predCat_fut$n_hw_kgsqkm_2017cat
+
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$n_ags_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017ws = predCat_fut$n_uf_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017ws = predCat_fut$n_hw_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_uf_kgsqkm_2017ws + predCat_fut$n_hw_kgsqkm_2017ws
+
 
 # Using Current Inputs and Outputs to calculate NUE
 predCat_fut$NUEcat = predCat_fut$n_cr_2017cat / (predCat_fut$n_ff_2017cat +
@@ -9026,6 +9584,7 @@ summary(predCat_fut$N_ag_inputs_kgsqkm_p55ws)
 predCat_fut$N_surp_kgsqkm_RCP_p55cat = 
   predCat_fut$N_ag_inputs_kgsqkm_p55cat +
   predCat_fut$totalN_2050ctl_kgNha * 100 + # convert from ha to km2 # 
+  predCat_fut$n_uf_kgsqkm_RCP8.5H +
   predCat_fut$n_human_food_waste_kgsqkm_RCP8.5H -  # 
   predCat_fut$n_crop_rem_kgsqkm_RCP8.5H * 1.55 # also have to increase CR # 
 
@@ -9036,6 +9595,7 @@ predCat_fut$N_ag_surp_kgsqkm_RCP_p55cat =
 predCat_fut$N_surp_kgsqkm_RCP_p55ws = 
   predCat_fut$N_ag_inputs_kgsqkm_p55ws +  
   predCat_fut$ws_totalN_2050ctl_kgNha * 100 + # convert from ha to km2 
+  predCat_fut$ws_n_uf_kgsqkm_RCP8.5H +
   predCat_fut$ws_n_human_food_waste_kgsqkm_RCP8.5H - 
   predCat_fut$ws_n_crop_rem_kgsqkm_RCP8.5H  * 1.55 # also have to increase CR
 
@@ -9048,7 +9608,23 @@ summary(predCat_fut$N_surp_kgsqkm_RCP_p55ws)
 summary(predCat_fut$n_surp_kgsqkm_2017ws)
 
 
+# Future urban inputs
+predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_cat = 
+  predCat_fut$n_uf_kgsqkm_RCP8.5H + 
+  predCat_fut$n_human_food_waste_kgsqkm_RCP8.5H
+predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_ws = 
+  predCat_fut$ws_n_uf_kgsqkm_RCP8.5H + 
+  predCat_fut$ws_n_human_food_waste_kgsqkm_RCP8.5H
+
+
+
 #Generate Prediction Dataset
+
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$N_ag_surp_kgsqkm_RCP_p55cat
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$N_ag_surp_kgsqkm_RCP_p55ws
+
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_cat
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_ws
 
 predCat_fut$N_Surp_kgsqkm_2017cat = predCat_fut$N_surp_kgsqkm_RCP_p55cat
 predCat_fut$n_ag_surp_kgsqkm_2017cat = predCat_fut$N_ag_surp_kgsqkm_RCP_p55cat
@@ -9119,7 +9695,7 @@ write_parquet(predCat_prod_85H, paste0(future_dir2,'Scenario_RCP85H_Prod55_NUE0_
 
 ```
 
-#1a**Prod, NUE & Future Scenario (with current NUE + 0.15)
+#1a**Prod, NUE & Future (4.5G) Scenario (with current NUE + 0.15)
 * 55% increase in Productivity, 15% increase in NUE and Future Scenario 4.5G
 * With decreased inputs when NUE increases
 ```{r}
@@ -9129,14 +9705,31 @@ NUE_INCR = 0.15
 PRO_INCR = 1.55
 #()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()
 
-predCat_fut = NDATA_cat 
+keep1 = c('COMID','n_ags_2017ws','n_ags_2017cat')#,
+          #'CatAreaSqKm','WsAreaSqKm')
+
+#predCat_fut = NDATA_cat 
+predCat_fut <- inner_join(NDATA_cat, StreamCat_cats[,keep1], by = "COMID")
 predCat_fut <- inner_join(predCat_fut, prec_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, temp_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, imprv_cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, ws_vars, by = "COMID")
+predCat_fut <- inner_join(predCat_fut, urban_fert_rcp, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, sp_data2, by = "COMID")
 predCat_fut <- predCat_fut %>% distinct()
 gc()
+
+# Current urban inputs
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ags_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017cat = predCat_fut$n_uf_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017cat = predCat_fut$n_hw_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_uf_kgsqkm_2017cat + predCat_fut$n_hw_kgsqkm_2017cat
+
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$n_ags_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017ws = predCat_fut$n_uf_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017ws = predCat_fut$n_hw_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_uf_kgsqkm_2017ws + predCat_fut$n_hw_kgsqkm_2017ws
+
 
 # Using Current Inputs and Outputs to calculate NUE
 predCat_fut$NUEcat = predCat_fut$n_cr_2017cat / (predCat_fut$n_ff_2017cat +
@@ -9178,6 +9771,7 @@ predCat_fut$N_ag_inputs_kgsqkm_p55n15ws[predCat_fut$N_ag_inputs_kgsqkm_p55n15ws 
 predCat_fut$N_surp_kgsqkm_RCP_p55n15cat = 
   predCat_fut$N_ag_inputs_kgsqkm_p55n15cat +
   predCat_fut$totalN_2050ctl_kgNha * 100 + # convert from ha to km2 
+  predCat_fut$n_uf_kgsqkm_RCP4.5G +
   predCat_fut$n_human_food_waste_kgsqkm_RCP4.5G -  
   predCat_fut$n_crop_rem_kgsqkm_RCP4.5G * 1.55 # also have to increase CR
 
@@ -9188,6 +9782,7 @@ predCat_fut$N_ag_surp_kgsqkm_RCP_p55n15cat =
 predCat_fut$N_surp_kgsqkm_RCP_p55n15ws = 
   predCat_fut$N_ag_inputs_kgsqkm_p55n15ws +  
   predCat_fut$ws_totalN_2050ctl_kgNha * 100 + # convert from ha to km2 
+  predCat_fut$ws_n_uf_kgsqkm_RCP4.5G +
   predCat_fut$ws_n_human_food_waste_kgsqkm_RCP4.5G - 
   predCat_fut$ws_n_crop_rem_kgsqkm_RCP4.5G * 1.55 # also have to increase CR
 
@@ -9199,8 +9794,22 @@ predCat_fut$N_ag_surp_kgsqkm_RCP_p55n15ws =
 summary(predCat_fut$N_surp_kgsqkm_RCP_p55n15ws)
 summary(predCat_fut$n_surp_kgsqkm_2017ws)
 
+# Future urban inputs
+predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_cat = 
+  predCat_fut$n_uf_kgsqkm_RCP4.5G + 
+  predCat_fut$n_human_food_waste_kgsqkm_RCP4.5G
+predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_ws = 
+  predCat_fut$ws_n_uf_kgsqkm_RCP4.5G + 
+  predCat_fut$ws_n_human_food_waste_kgsqkm_RCP4.5G
+
 
 #Generate Prediction Dataset
+
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$N_ag_surp_kgsqkm_RCP_p55cat
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$N_ag_surp_kgsqkm_RCP_p55ws
+
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_cat
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_ws
 
 predCat_fut$N_Surp_kgsqkm_2017cat = predCat_fut$N_surp_kgsqkm_RCP_p55n15cat
 predCat_fut$n_ag_surp_kgsqkm_2017cat = predCat_fut$N_ag_surp_kgsqkm_RCP_p55n15cat
@@ -9270,7 +9879,7 @@ write_parquet(predCat_all_45G, paste0(future_dir2,'Scenario_RCP45G_Prod55_NUE15_
 
 ```
 
-#1b**Prod, NUE & Future Scenario (with current NUE + 0.15)
+#1b**Prod, NUE & Future (8.5H) Scenario (with current NUE + 0.15)
 * 55% increase in Productivity, 15% increase in NUE and Future Scenario 8.5H
 * With decreased inputs when NUE increases
 ```{r}
@@ -9280,14 +9889,31 @@ NUE_INCR = 0.15
 PRO_INCR = 1.55
 #()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()
 
-predCat_fut = NDATA_cat 
+keep1 = c('COMID','n_ags_2017ws','n_ags_2017cat')#,
+          #'CatAreaSqKm','WsAreaSqKm')
+
+#predCat_fut = NDATA_cat 
+predCat_fut <- inner_join(NDATA_cat, StreamCat_cats[,keep1], by = "COMID")
 predCat_fut <- inner_join(predCat_fut, prec_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, temp_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, imprv_cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, ws_vars, by = "COMID")
+predCat_fut <- inner_join(predCat_fut, urban_fert_rcp, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, sp_data2, by = "COMID")
 predCat_fut <- predCat_fut %>% distinct()
 gc()
+
+# Current urban inputs
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ags_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017cat = predCat_fut$n_uf_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017cat = predCat_fut$n_hw_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_uf_kgsqkm_2017cat + predCat_fut$n_hw_kgsqkm_2017cat
+
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$n_ags_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017ws = predCat_fut$n_uf_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017ws = predCat_fut$n_hw_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_uf_kgsqkm_2017ws + predCat_fut$n_hw_kgsqkm_2017ws
+
 
 # Using Current Inputs and Outputs to calculate NUE
 predCat_fut$NUEcat = predCat_fut$n_cr_2017cat / (predCat_fut$n_ff_2017cat +
@@ -9329,6 +9955,7 @@ predCat_fut$N_ag_inputs_kgsqkm_p55n15ws[predCat_fut$N_ag_inputs_kgsqkm_p55n15ws 
 predCat_fut$N_surp_kgsqkm_RCP_p55n15cat = 
   predCat_fut$N_ag_inputs_kgsqkm_p55n15cat +
   predCat_fut$totalN_2050ctl_kgNha * 100 + # convert from ha to km2 
+  predCat_fut$n_uf_kgsqkm_RCP8.5H +
   predCat_fut$n_human_food_waste_kgsqkm_RCP8.5H -  
   predCat_fut$n_crop_rem_kgsqkm_RCP8.5H * 1.55 # also have to increase CR
 
@@ -9339,6 +9966,7 @@ predCat_fut$N_ag_surp_kgsqkm_RCP_p55n15cat =
 predCat_fut$N_surp_kgsqkm_RCP_p55n15ws = 
   predCat_fut$N_ag_inputs_kgsqkm_p55n15ws +  
   predCat_fut$ws_totalN_2050ctl_kgNha * 100 + # convert from ha to km2 
+  predCat_fut$ws_n_uf_kgsqkm_RCP8.5H +
   predCat_fut$ws_n_human_food_waste_kgsqkm_RCP8.5H - 
   predCat_fut$ws_n_crop_rem_kgsqkm_RCP8.5H * 1.55 # also have to increase CR
 
@@ -9351,7 +9979,22 @@ summary(predCat_fut$N_surp_kgsqkm_RCP_p55n15ws)
 summary(predCat_fut$n_surp_kgsqkm_2017ws)
 
 
+# Future urban inputs
+predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_cat = 
+  predCat_fut$n_uf_kgsqkm_RCP8.5H + 
+  predCat_fut$n_human_food_waste_kgsqkm_RCP8.5H
+predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_ws = 
+  predCat_fut$ws_n_uf_kgsqkm_RCP8.5H + 
+  predCat_fut$ws_n_human_food_waste_kgsqkm_RCP8.5H
+
+
 #Generate Prediction Dataset
+
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$N_ag_surp_kgsqkm_RCP_p55cat
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$N_ag_surp_kgsqkm_RCP_p55ws
+
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_cat
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_ws
 
 predCat_fut$N_Surp_kgsqkm_2017cat = predCat_fut$N_surp_kgsqkm_RCP_p55n15cat
 predCat_fut$n_ag_surp_kgsqkm_2017cat = predCat_fut$N_ag_surp_kgsqkm_RCP_p55n15cat
@@ -10245,6 +10888,8 @@ summary(test$surp_p55n15f)
 
 
 ```
+
+
 
 #-----------------------------------------------------------------------------
 
