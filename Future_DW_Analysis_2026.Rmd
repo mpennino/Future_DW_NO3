@@ -4255,7 +4255,7 @@ keeps_sw = c("COMID","viol_freq"
 
           # Land Use
           ,"PopDen2010Ws","PctForest2019Ws","PctCrop2019Ws"
-          ,"AgKffactCat","AgDrain_pctCat"#,"PctImp2016Cat"
+          ,"AgKffactCat","AgKffactWs","AgDrain_pctCat","AgDrain_pctWs"#,"PctImp2016Cat"
 
           # Weather/Hydro
           ,"precip9120ws","tmean9120ws","BFIWs"#,"Precip_Minus_EVTWs"
@@ -6430,6 +6430,8 @@ sp_acc <- read_parquet(paste0(future_dir2,"Ws_Accum_Future_SPMODEL_Crop_Forest_v
 
 uf_acc <- read_parquet(paste0(future_dir2,"Ws_Accum_Future_Urban_Fertilizer_vars.parquet"))
 
+ags_acc <- read_parquet(paste0(future_dir2,"Ws_Accum_Future_N_Ag_Surplus_vars.parquet"))
+
 
 
 sp_acc2 <- sp_acc %>% 
@@ -6446,6 +6448,7 @@ sp_acc2 <- sp_acc %>%
 
 sp_acc2 = subset(sp_acc2, select=-c(n_up))
 uf_acc = subset(uf_acc, select=-c(n_up))
+ags_acc = subset(ags_acc, select=-c(n_up))
 
 temp <- grep("ws_", names(tempC_acc), value = TRUE) # pull out kgsqkm fields
 tempC_acc2 = tempC_acc[,c('COMID',temp)]
@@ -6489,6 +6492,7 @@ ws_vars = unique(merge(ws_vars,Pct_acc2,by='COMID'))
 ws_vars = unique(merge(ws_vars,Pop_acc2,by='COMID'))
 ws_vars = unique(merge(ws_vars,sp_acc2,by='COMID'))
 ws_vars = unique(merge(ws_vars,uf_acc,by='COMID'))
+ws_vars = unique(merge(ws_vars,ags_acc,by='COMID'))
 
 gc()
 
@@ -6848,24 +6852,19 @@ write_parquet(predHUC_8.5H, paste0(future_dir2,"future_RCP8.5H_NO3_predictors_HU
 # *Future-4.5G Catchment Prediction Dataset
 ```{r}
 library(arrow)
-library(collapse)
 library(dplyr)
 
-# With collapse package
-# predCat_fut = NDATA_cat 
-# predCat_fut <- join(predCat_fut, prec_Cat, how = "left", on = "COMID")
-# predCat_fut <- join(predCat_fut, temp_Cat, how = "left", on = "COMID")
-# predCat_fut <- join(predCat_fut, imprv_cat, how = "left", on = "COMID")
-# predCat_fut <- join(predCat_fut, ws_vars, how = "left", on = "COMID")
-# predCat_fut <- join(predCat_fut, sp_data, how = "left", on = "COMID")
-# predCat_fut = funique(predCat_fut)
-
 # With dplyr package
-predCat_fut = NDATA_cat 
+keep1 = c('COMID','n_ags_2017ws','n_ags_2017cat')#,
+          #'CatAreaSqKm','WsAreaSqKm')
+
+#predCat_fut = NDATA_cat 
+predCat_fut <- inner_join(NDATA_cat, StreamCat_cats[,keep1], by = "COMID")
 predCat_fut <- inner_join(predCat_fut, prec_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, temp_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, imprv_cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, ws_vars, by = "COMID")
+predCat_fut <- inner_join(predCat_fut, urban_fert_rcp, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, sp_data2, by = "COMID")
 predCat_fut <- predCat_fut %>% distinct()
 gc()
@@ -6878,12 +6877,33 @@ gc()
 # predCat_fut = merge(predCat_fut,ws_vars,by='COMID')
 # predCat_fut = unique(merge(predCat_fut,sp_data,by='COMID'))
 
+# Current urban inputs
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ags_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017cat = predCat_fut$n_uf_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017cat = predCat_fut$n_hw_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_uf_kgsqkm_2017cat + predCat_fut$n_hw_kgsqkm_2017cat
+
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$n_ags_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017ws = predCat_fut$n_uf_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017ws = predCat_fut$n_hw_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_uf_kgsqkm_2017ws + predCat_fut$n_hw_kgsqkm_2017ws
+
+# Future urban inputs
+predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_cat = 
+  predCat_fut$n_uf_kgsqkm_RCP4.5G + 
+  predCat_fut$n_human_food_waste_kgsqkm_RCP4.5G
+predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_ws = 
+  predCat_fut$ws_n_uf_kgsqkm_RCP4.5G + 
+  predCat_fut$ws_n_human_food_waste_kgsqkm_RCP4.5G
 
 
-#test = predCat_fut[,c('COMID','N_TW2012Cat','N_TW2012Ws')]
-#predCat_fut$ws_totalN_2050ctl_kgNha[predCat_fut$COMID == '8413097'] = NA
+#Generate Prediction Dataset
 
-#predCat_fut$ws_Pct_forest_RCP4.5G[predCat_fut$ws_Pct_forest_RCP4.5G>100]=100 # fix where > 100
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ag_surp_kgsqkm_RCP4.5G
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$ws_n_ag_surp_kgsqkm_RCP4.5G
+
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_cat
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_ws
 
 
 predCat_fut$N_Surp_kgsqkm_2017ws = predCat_fut$ws_n_surp_kgsqkm_RCP4.5G
@@ -6922,6 +6942,10 @@ predCat_fut$precip9120cat = predCat_fut$precip_2050_mm_RCP4.5GISS
 
 
 options(scipen = 999)
+summary(predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_ws)
+summary(predCat_fut$n_urb_inputs_kgsqkm_RCP4.5G_cat)
+summary(predCat_fut$N_ag_Surp_kgsqkm_2017ws)
+summary(predCat_fut$N_ag_Surp_kgsqkm_2017cat)
 summary(predCat_fut$N_Surp_kgsqkm_2017ws)
 summary(predCat_fut$N_Surp_kgsqkm_2017cat)
 summary(predCat_fut$PctCrop2019Ws) # this having learger 3rdQ check out with PctCrop2019Ws vs. PctCrop2019Cat
@@ -6954,7 +6978,9 @@ keeps1 = c('COMID','PopDen2010Ws', 'PctForest2019Ws', 'PctCrop2019Ws', 'precip91
        'FertWs','PctImp2016Ws','CBNFWs','ManureWs',
        'PopDen2010Cat', 'PctForest2019Cat', 'PctCrop2019Cat', 'precip9120cat',
        'tmean9120cat', 'N_TW2012Cat','N_Surp_kgsqkm_2017cat',
-       'FertCat','PctImp2016Cat','CBNFCat','ManureCat')
+       'FertCat','PctImp2016Cat','CBNFCat','ManureCat',
+       'N_ag_Surp_kgsqkm_2017cat','N_ag_Surp_kgsqkm_2017ws',
+       'n_urb_inputs_kgsqkm_2017cat','n_urb_inputs_kgsqkm_2017ws')
 
 # Merge on static variables
 statkeeps = c('COMID','ElevCat','AgKffactCat','AgDrain_pctCat','BFICat',
@@ -6983,14 +7009,47 @@ write_parquet(predCat_4.5G, paste0(future_dir2,"Dataset_Future_Catchment_4.5GISS
 
 
 # With dplyr package
-predCat_fut = NDATA_cat 
+keep1 = c('COMID','n_ags_2017ws','n_ags_2017cat')#,
+          #'CatAreaSqKm','WsAreaSqKm')
+
+#predCat_fut = NDATA_cat 
+predCat_fut <- inner_join(NDATA_cat, StreamCat_cats[,keep1], by = "COMID")
 predCat_fut <- inner_join(predCat_fut, prec_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, temp_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, imprv_cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, ws_vars, by = "COMID")
+predCat_fut <- inner_join(predCat_fut, urban_fert_rcp, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, sp_data2, by = "COMID")
 predCat_fut <- predCat_fut %>% distinct()
 gc()
+
+# Current urban inputs
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ags_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017cat = predCat_fut$n_uf_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017cat = predCat_fut$n_hw_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_uf_kgsqkm_2017cat + predCat_fut$n_hw_kgsqkm_2017cat
+
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$n_ags_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017ws = predCat_fut$n_uf_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017ws = predCat_fut$n_hw_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_uf_kgsqkm_2017ws + predCat_fut$n_hw_kgsqkm_2017ws
+
+# Future urban inputs
+predCat_fut$n_urb_inputs_kgsqkm_RCP8.5G_cat = 
+  predCat_fut$n_uf_kgsqkm_RCP8.5G + 
+  predCat_fut$n_human_food_waste_kgsqkm_RCP4.5G
+predCat_fut$n_urb_inputs_kgsqkm_RCP8.5G_ws = 
+  predCat_fut$ws_n_uf_kgsqkm_RCP8.5G + 
+  predCat_fut$ws_n_human_food_waste_kgsqkm_RCP4.5G
+
+
+#Generate Prediction Dataset
+
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ag_surp_kgsqkm_RCP8.5G
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$ws_n_ag_surp_kgsqkm_RCP8.5G
+
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_urb_inputs_kgsqkm_RCP8.5G_cat
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_urb_inputs_kgsqkm_RCP8.5G_ws
 
 predCat_fut$N_Surp_kgsqkm_2017ws = predCat_fut$ws_n_surp_kgsqkm_RCP8.5G
 predCat_fut$N_Surp_kgsqkm_2017cat = predCat_fut$n_surp_kgsqkm_RCP8.5G
@@ -7031,7 +7090,9 @@ keeps1 = c('COMID','PopDen2010Ws', 'PctForest2019Ws', 'PctCrop2019Ws', 'precip91
        'FertWs','PctImp2016Ws','CBNFWs','ManureWs',
        'PopDen2010Cat', 'PctForest2019Cat', 'PctCrop2019Cat', 'precip9120cat',
        'tmean9120cat', 'N_TW2012Cat','N_Surp_kgsqkm_2017cat',
-       'FertCat','PctImp2016Cat','CBNFCat','ManureCat')
+       'FertCat','PctImp2016Cat','CBNFCat','ManureCat',
+       'N_ag_Surp_kgsqkm_2017cat','N_ag_Surp_kgsqkm_2017ws',
+       'n_urb_inputs_kgsqkm_2017cat','n_urb_inputs_kgsqkm_2017ws')
 
 # Merge on static variables
 statkeeps = c('COMID','ElevCat','AgKffactCat','AgDrain_pctCat','BFICat',
@@ -7059,14 +7120,47 @@ write_parquet(predCat_8.5G, paste0(future_dir2,"Dataset_Future_Catchment_8.5GISS
 ```{r}
 
 # With dplyr package
-predCat_fut = NDATA_cat 
+keep1 = c('COMID','n_ags_2017ws','n_ags_2017cat')#,
+          #'CatAreaSqKm','WsAreaSqKm')
+
+#predCat_fut = NDATA_cat 
+predCat_fut <- inner_join(NDATA_cat, StreamCat_cats[,keep1], by = "COMID")
 predCat_fut <- inner_join(predCat_fut, prec_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, temp_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, imprv_cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, ws_vars, by = "COMID")
+predCat_fut <- inner_join(predCat_fut, urban_fert_rcp, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, sp_data2, by = "COMID")
 predCat_fut <- predCat_fut %>% distinct()
 gc()
+
+# Current urban inputs
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ags_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017cat = predCat_fut$n_uf_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017cat = predCat_fut$n_hw_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_uf_kgsqkm_2017cat + predCat_fut$n_hw_kgsqkm_2017cat
+
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$n_ags_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017ws = predCat_fut$n_uf_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017ws = predCat_fut$n_hw_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_uf_kgsqkm_2017ws + predCat_fut$n_hw_kgsqkm_2017ws
+
+# Future urban inputs
+predCat_fut$n_urb_inputs_kgsqkm_RCP4.5H_cat = 
+  predCat_fut$n_uf_kgsqkm_RCP4.5H + 
+  predCat_fut$n_human_food_waste_kgsqkm_RCP4.5H
+predCat_fut$n_urb_inputs_kgsqkm_RCP4.5H_ws = 
+  predCat_fut$ws_n_uf_kgsqkm_RCP4.5H + 
+  predCat_fut$ws_n_human_food_waste_kgsqkm_RCP4.5H
+
+
+#Generate Prediction Dataset
+
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ag_surp_kgsqkm_RCP4.5H
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$ws_n_ag_surp_kgsqkm_RCP4.5H
+
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_urb_inputs_kgsqkm_RCP4.5H_cat
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_urb_inputs_kgsqkm_RCP4.5H_ws
 
 predCat_fut$N_Surp_kgsqkm_2017ws = predCat_fut$ws_n_surp_kgsqkm_RCP4.5H
 predCat_fut$N_Surp_kgsqkm_2017cat = predCat_fut$n_surp_kgsqkm_RCP4.5H
@@ -7131,7 +7225,9 @@ keeps1 = c('COMID','PopDen2010Ws', 'PctForest2019Ws', 'PctCrop2019Ws', 'precip91
        'FertWs','PctImp2016Ws','CBNFWs','ManureWs',
        'PopDen2010Cat', 'PctForest2019Cat', 'PctCrop2019Cat', 'precip9120cat',
        'tmean9120cat', 'N_TW2012Cat','N_Surp_kgsqkm_2017cat',
-       'FertCat','PctImp2016Cat','CBNFCat','ManureCat')
+       'FertCat','PctImp2016Cat','CBNFCat','ManureCat',
+       'N_ag_Surp_kgsqkm_2017cat','N_ag_Surp_kgsqkm_2017ws',
+       'n_urb_inputs_kgsqkm_2017cat','n_urb_inputs_kgsqkm_2017ws')
 
 # Merge on static variables
 statkeeps = c('COMID','ElevCat','AgKffactCat','AgDrain_pctCat','BFICat',
@@ -7159,14 +7255,47 @@ write_parquet(predCat_4.5H, paste0(future_dir2,"Dataset_Future_Catchment_4.5Hadg
 ```{r}
 
 # With dplyr package
-predCat_fut = NDATA_cat 
+keep1 = c('COMID','n_ags_2017ws','n_ags_2017cat')#,
+          #'CatAreaSqKm','WsAreaSqKm')
+
+#predCat_fut = NDATA_cat 
+predCat_fut <- inner_join(NDATA_cat, StreamCat_cats[,keep1], by = "COMID")
 predCat_fut <- inner_join(predCat_fut, prec_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, temp_Cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, imprv_cat, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, ws_vars, by = "COMID")
+predCat_fut <- inner_join(predCat_fut, urban_fert_rcp, by = "COMID")
 predCat_fut <- inner_join(predCat_fut, sp_data2, by = "COMID")
 predCat_fut <- predCat_fut %>% distinct()
 gc()
+
+# Current urban inputs
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ags_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017cat = predCat_fut$n_uf_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017cat = predCat_fut$n_hw_2017cat / predCat_fut$CatAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_uf_kgsqkm_2017cat + predCat_fut$n_hw_kgsqkm_2017cat
+
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$n_ags_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_uf_kgsqkm_2017ws = predCat_fut$n_uf_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_hw_kgsqkm_2017ws = predCat_fut$n_hw_2017ws / predCat_fut$WsAreaSqKm
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_uf_kgsqkm_2017ws + predCat_fut$n_hw_kgsqkm_2017ws
+
+# Future urban inputs
+predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_cat = 
+  predCat_fut$n_uf_kgsqkm_RCP8.5H + 
+  predCat_fut$n_human_food_waste_kgsqkm_RCP8.5H
+predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_ws = 
+  predCat_fut$ws_n_uf_kgsqkm_RCP8.5H + 
+  predCat_fut$ws_n_human_food_waste_kgsqkm_RCP8.5H
+
+
+#Generate Prediction Dataset
+
+predCat_fut$N_ag_Surp_kgsqkm_2017cat = predCat_fut$n_ag_surp_kgsqkm_RCP8.5H
+predCat_fut$N_ag_Surp_kgsqkm_2017ws = predCat_fut$ws_n_ag_surp_kgsqkm_RCP8.5H
+
+predCat_fut$n_urb_inputs_kgsqkm_2017cat = predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_cat
+predCat_fut$n_urb_inputs_kgsqkm_2017ws = predCat_fut$n_urb_inputs_kgsqkm_RCP8.5H_ws
 
 predCat_fut$N_Surp_kgsqkm_2017ws = predCat_fut$ws_n_surp_kgsqkm_RCP8.5H
 predCat_fut$N_Surp_kgsqkm_2017cat = predCat_fut$n_surp_kgsqkm_RCP8.5H
@@ -7208,7 +7337,9 @@ keeps1 = c('COMID','PopDen2010Ws', 'PctForest2019Ws', 'PctCrop2019Ws', 'precip91
        'FertWs','PctImp2016Ws','CBNFWs','ManureWs',
        'PopDen2010Cat', 'PctForest2019Cat', 'PctCrop2019Cat', 'precip9120cat',
        'tmean9120cat', 'N_TW2012Cat','N_Surp_kgsqkm_2017cat',
-       'FertCat','PctImp2016Cat','CBNFCat','ManureCat')
+       'FertCat','PctImp2016Cat','CBNFCat','ManureCat',
+       'N_ag_Surp_kgsqkm_2017cat','N_ag_Surp_kgsqkm_2017ws',
+       'n_urb_inputs_kgsqkm_2017cat','n_urb_inputs_kgsqkm_2017ws')
 
 # Merge on static variables
 statkeeps = c('COMID','ElevCat','AgKffactCat','AgDrain_pctCat','BFICat',
